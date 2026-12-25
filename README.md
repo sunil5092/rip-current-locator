@@ -8,6 +8,21 @@ Proposed system: 2–3 floating sonar pods deployed near the last-seen point and
 
 > Status: research concept + Stage 0 software proof on open lake sonar data. **Not a built or validated rescue product.** No surf-zone performance is claimed.
 
+## Stages at a glance
+
+Full table with scripts/metrics/verdicts: [`docs/STAGES.md`](docs/STAGES.md) ·
+CNN architecture + training explained: [`docs/CNN-EXPLAINED.md`](docs/CNN-EXPLAINED.md)
+
+| Stage | What | Headline result | Verdict |
+|---|---|---|---|
+| 0 v1 | Gradient-boosting baseline | F1 0.790, heatmap pin missed | Baseline |
+| 0 v2 | + hard-negative mining | Pin 56.7% in box, F1 0.552 | Tradeoff found |
+| 0 v3 | SmallCNN detector | F1 0.797, pin 86.7% in box | Adopted |
+| 0.5 | Multi-seed check + tracking simulator | Pin 60.0%±15.3% w/o hard negatives; sim 3-pod pin error 2.1 m | Stability warning |
+| 0.6 | Hard negatives × 3 seeds | **Pin 90.0%±3.3% in box** | Adopted (flip-TTA rejected) |
+| 0.7 | Calibration / threshold policy | **F1 0.764±0.029 at FAR ≤ 2%** | Operating point adopted |
+| 1 prep | Pool/lake trial protocol | Protocol ready, trials not yet run | Next step |
+
 ## Stage 0 results (measured, held-out)
 
 Dataset: UATD forward-looking sonar (Tritech Gemini, lake/shallow water), 1,600 images, 149 containing a human body. Grouped-by-image splits, thresholds chosen on validation only, 3 seeds for headline numbers.
