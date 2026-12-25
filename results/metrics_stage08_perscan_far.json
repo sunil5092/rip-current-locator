@@ -1,0 +1,354 @@
+{
+  "stage": "0.8 per-scan false-alarm evaluation",
+  "method": "Saved Stage 0.6 models; FAR<=2% threshold from validation crops only; sliding-window heatmap (Stage 0.6 recipe) on held-out target-absent test images; false pins = NMS-clustered (IoU>0.3) windows >= threshold; scan alarm = heatmap peak >= threshold.",
+  "limits": "UATD lake/shallow clutter, not surf/bubbles; near-duplicate frames may correlate scans; crop threshold applied to heatmap peak unchanged; target-present detection not re-scored here.",
+  "seeds": [
+    42,
+    7,
+    2026
+  ],
+  "summary": {
+    "threshold": {
+      "mean": 0.6113807360331217,
+      "std": 0.1278262694967694,
+      "values": [
+        0.7581819891929626,
+        0.5512691736221313,
+        0.5246910452842712
+      ]
+    },
+    "n_absent_test_scans": {
+      "mean": 100.0,
+      "std": 0.0,
+      "values": [
+        100.0,
+        100.0,
+        100.0
+      ]
+    },
+    "false_pins_per_scan_mean": {
+      "mean": 6.579999999999999,
+      "std": 1.2102479084881737,
+      "values": [
+        5.44,
+        7.85,
+        6.45
+      ]
+    },
+    "false_pins_per_scan_median": {
+      "mean": 4.166666666666667,
+      "std": 1.0408329997330663,
+      "values": [
+        3.0,
+        5.0,
+        4.5
+      ]
+    },
+    "false_pins_per_scan_p95": {
+      "mean": 23.11666666666666,
+      "std": 2.7121639576790546,
+      "values": [
+        22.049999999999997,
+        26.19999999999999,
+        21.099999999999994
+      ]
+    },
+    "false_pins_per_scan_max": {
+      "mean": 42.666666666666664,
+      "std": 4.725815626252609,
+      "values": [
+        41.0,
+        48.0,
+        39.0
+      ]
+    },
+    "frac_scans_with_any_false_pin": {
+      "mean": 0.9033333333333333,
+      "std": 0.05507570547286101,
+      "values": [
+        0.9,
+        0.96,
+        0.85
+      ]
+    },
+    "frac_scan_alarm_heatmap_peak_ge_thr": {
+      "mean": 0.2333333333333333,
+      "std": 0.12662279942148388,
+      "values": [
+        0.09,
+        0.28,
+        0.33
+      ]
+    },
+    "mean_windows_per_scan": {
+      "mean": 3208.8266666666664,
+      "std": 137.212711267336,
+      "values": [
+        3309.7,
+        3052.58,
+        3264.2
+      ]
+    },
+    "max_window_prob_median": {
+      "mean": 0.8975082536538442,
+      "std": 0.03670266455272452,
+      "values": [
+        0.9385425448417664,
+        0.8861685693264008,
+        0.8678136467933655
+      ]
+    },
+    "heatmap_peak_median": {
+      "mean": 0.4056903173526128,
+      "std": 0.05224074404952076,
+      "values": [
+        0.43582744896411896,
+        0.3453679084777832,
+        0.4358755946159363
+      ]
+    }
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "threshold_far_le_2pct": 0.7581819891929626,
+      "n_absent_test_scans": 100,
+      "n_absent_test_available": 290,
+      "sampling": "deterministic random sample (rng seed=split seed), max 100/seed, CPU-bound",
+      "total_windows": 330970,
+      "mean_windows_per_scan": 3309.7,
+      "false_pins_per_scan": {
+        "mean": 5.44,
+        "median": 3.0,
+        "p90": 13.100000000000009,
+        "p95": 22.049999999999997,
+        "max": 41.0,
+        "min": 0.0,
+        "frac_zero": 0.1
+      },
+      "total_false_pins": 544,
+      "scans_with_any_false_pin": 90,
+      "frac_scans_with_any_false_pin": 0.9,
+      "scan_alarm_heatmap_peak_ge_thr": {
+        "n": 9,
+        "frac": 0.09
+      },
+      "raw_windows_over_thr_per_scan": {
+        "mean": 24.17,
+        "median": 10.0,
+        "p90": 68.10000000000001,
+        "p95": 90.05,
+        "max": 180.0,
+        "min": 0.0,
+        "frac_zero": 0.1
+      },
+      "max_window_prob_per_scan": {
+        "mean": 0.8978721970319747,
+        "median": 0.9385425448417664,
+        "p90": 0.9953329384326934,
+        "p95": 0.9982941538095474,
+        "max": 0.9992484450340271,
+        "min": 0.4724724292755127,
+        "frac_zero": 0.0
+      },
+      "heatmap_peak_per_scan": {
+        "mean": 0.47045816816389563,
+        "median": 0.43582744896411896,
+        "p90": 0.7528581500053406,
+        "p95": 0.829440689086914,
+        "max": 0.9303149580955505,
+        "min": 0.11817286163568497,
+        "frac_zero": 0.0
+      },
+      "false_pin_count_histogram": {
+        "0": 10,
+        "1": 17,
+        "2": 22,
+        "3": 8,
+        "4": 5,
+        "5": 8,
+        "6": 7,
+        "7": 1,
+        "8": 4,
+        "9": 2,
+        "10": 2,
+        "11": 1,
+        "12": 1,
+        "13": 2,
+        "14": 1,
+        "17": 1,
+        "20": 2,
+        "22": 1,
+        "23": 1,
+        "24": 2,
+        "26": 1,
+        "41": 1
+      }
+    },
+    {
+      "seed": 7,
+      "threshold_far_le_2pct": 0.5512691736221313,
+      "n_absent_test_scans": 100,
+      "n_absent_test_available": 290,
+      "sampling": "deterministic random sample (rng seed=split seed), max 100/seed, CPU-bound",
+      "total_windows": 305258,
+      "mean_windows_per_scan": 3052.58,
+      "false_pins_per_scan": {
+        "mean": 7.85,
+        "median": 5.0,
+        "p90": 19.10000000000001,
+        "p95": 26.19999999999999,
+        "max": 48.0,
+        "min": 0.0,
+        "frac_zero": 0.04
+      },
+      "total_false_pins": 785,
+      "scans_with_any_false_pin": 96,
+      "frac_scans_with_any_false_pin": 0.96,
+      "scan_alarm_heatmap_peak_ge_thr": {
+        "n": 28,
+        "frac": 0.28
+      },
+      "raw_windows_over_thr_per_scan": {
+        "mean": 39.63,
+        "median": 15.5,
+        "p90": 117.2000000000001,
+        "p95": 169.6999999999999,
+        "max": 363.0,
+        "min": 0.0,
+        "frac_zero": 0.04
+      },
+      "max_window_prob_per_scan": {
+        "mean": 0.8450865014642477,
+        "median": 0.8861685693264008,
+        "p90": 0.9998167335987092,
+        "p95": 0.9999855339527131,
+        "max": 0.9999992847442627,
+        "min": 0.10897599905729294,
+        "frac_zero": 0.0
+      },
+      "heatmap_peak_per_scan": {
+        "mean": 0.4227275669761002,
+        "median": 0.3453679084777832,
+        "p90": 0.7792149007320406,
+        "p95": 0.948687595129013,
+        "max": 0.9993371963500977,
+        "min": 0.026017243042588234,
+        "frac_zero": 0.0
+      },
+      "false_pin_count_histogram": {
+        "0": 4,
+        "1": 9,
+        "2": 14,
+        "3": 12,
+        "4": 10,
+        "5": 8,
+        "6": 7,
+        "7": 3,
+        "8": 3,
+        "9": 7,
+        "10": 3,
+        "11": 2,
+        "12": 2,
+        "13": 1,
+        "14": 1,
+        "15": 1,
+        "17": 1,
+        "18": 1,
+        "19": 1,
+        "20": 1,
+        "21": 2,
+        "25": 1,
+        "26": 1,
+        "30": 1,
+        "33": 1,
+        "39": 1,
+        "47": 1,
+        "48": 1
+      }
+    },
+    {
+      "seed": 2026,
+      "threshold_far_le_2pct": 0.5246910452842712,
+      "n_absent_test_scans": 100,
+      "n_absent_test_available": 290,
+      "sampling": "deterministic random sample (rng seed=split seed), max 100/seed, CPU-bound",
+      "total_windows": 326420,
+      "mean_windows_per_scan": 3264.2,
+      "false_pins_per_scan": {
+        "mean": 6.45,
+        "median": 4.5,
+        "p90": 17.10000000000001,
+        "p95": 21.099999999999994,
+        "max": 39.0,
+        "min": 0.0,
+        "frac_zero": 0.15
+      },
+      "total_false_pins": 645,
+      "scans_with_any_false_pin": 85,
+      "frac_scans_with_any_false_pin": 0.85,
+      "scan_alarm_heatmap_peak_ge_thr": {
+        "n": 33,
+        "frac": 0.33
+      },
+      "raw_windows_over_thr_per_scan": {
+        "mean": 38.93,
+        "median": 20.0,
+        "p90": 100.20000000000002,
+        "p95": 131.5499999999999,
+        "max": 311.0,
+        "min": 0.0,
+        "frac_zero": 0.15
+      },
+      "max_window_prob_per_scan": {
+        "mean": 0.7836552312923595,
+        "median": 0.8678136467933655,
+        "p90": 0.9923495292663574,
+        "p95": 0.9970268070697784,
+        "max": 0.9998470544815063,
+        "min": 0.005276608746498823,
+        "frac_zero": 0.0
+      },
+      "heatmap_peak_per_scan": {
+        "mean": 0.4255775222898228,
+        "median": 0.4358755946159363,
+        "p90": 0.7464308977127075,
+        "p95": 0.8191571354866027,
+        "max": 0.9354782104492188,
+        "min": 0.000664947263430804,
+        "frac_zero": 0.0
+      },
+      "false_pin_count_histogram": {
+        "0": 15,
+        "1": 11,
+        "2": 10,
+        "3": 11,
+        "4": 3,
+        "5": 11,
+        "6": 3,
+        "7": 11,
+        "8": 2,
+        "9": 2,
+        "10": 2,
+        "11": 1,
+        "12": 2,
+        "13": 1,
+        "14": 2,
+        "15": 1,
+        "16": 1,
+        "17": 1,
+        "18": 1,
+        "19": 1,
+        "20": 2,
+        "21": 1,
+        "23": 1,
+        "26": 1,
+        "27": 1,
+        "28": 1,
+        "39": 1
+      }
+    }
+  ],
+  "runtime_s": 907.4,
+  "note": "Per-scan records omitted from repo copy for size; regenerate with src/run_stage08_perscan_far.py"
+}

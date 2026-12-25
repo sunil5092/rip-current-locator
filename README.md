@@ -21,6 +21,7 @@ CNN architecture + training explained: [`docs/CNN-EXPLAINED.md`](docs/CNN-EXPLAI
 | 0.5 | Multi-seed check + tracking simulator | Pin 60.0%±15.3% w/o hard negatives; sim 3-pod pin error 2.1 m | Stability warning |
 | 0.6 | Hard negatives × 3 seeds | **Pin 90.0%±3.3% in box** | Adopted (flip-TTA rejected) |
 | 0.7 | Calibration / threshold policy | **F1 0.764±0.029 at FAR ≤ 2%** | Operating point adopted |
+| 0.8 | Per-scan false alarms (absent scans) | Raw pins 6.58/scan; heatmap-peak alarm 23.3% | Two-stage confirmation required |
 | 1 prep | Pool/lake trial protocol | Protocol ready, trials not yet run | Next step |
 
 ## Stage 0 results (measured, held-out)

@@ -16,6 +16,7 @@ Lake mannequin data is **not** surf-zone evidence — see limitations in the
 | **0.5 simulator** | Does multi-pod fusion help? (*simulated*) | Synthetic rip drift + 3 virtual pods + 3,000-particle filter, 40 Monte Carlo runs, bubble-dropout bursts | [`src/tracking_sim.py`](../src/tracking_sim.py) | [`results/metrics_stage05_sim.json`](../results/metrics_stage05_sim.json) | *Simulated:* 3 pods median pin error **2.1 m** (within 10 m 94% of time) vs 1 pod 7.0 m vs surface baseline 15.2 m | Design supported in simulation only |
 | **0.6 multi-seed** | Restore hard negatives, retest stability | Exact v3 recipe (hard negatives re-mined per seed) × 3 seeds + flip-TTA A/B | [`src/run_stage06_multiseed_hardneg.py`](../src/run_stage06_multiseed_hardneg.py) | [`results/metrics_stage06_multiseed.json`](../results/metrics_stage06_multiseed.json) | Peak-inside-box **90.0% ± 3.3%**, median 14.8 ± 4.0 px, F1 0.744 ± 0.046, recall 0.806 ± 0.025; flip-TTA made localization worse | **Hard negatives adopted**; flip-TTA **rejected** |
 | **0.7 calibration** | Stable operating point | Threshold-policy comparison on saved 0.6 models (no retraining): max-F1 vs validation FAR caps | [`src/run_stage07_calibration.py`](../src/run_stage07_calibration.py) | [`results/metrics_stage07_calibration.json`](../results/metrics_stage07_calibration.json) | Validation **FAR ≤ 2%**: precision 0.767 ± 0.046, recall 0.761 ± 0.025, **F1 0.764 ± 0.029**, test FAR 1.86% ± 0.47% | **Adopted** as operating point |
+| **0.8 per-scan FAR** | Crop FAR → rescuer alarm rate? | Saved 0.6 models, FAR≤2% thr, sliding-window heatmap on 100 sampled held-out target-absent scans/seed (~3,209 windows/scan) | [`src/run_stage08_perscan_far.py`](../src/run_stage08_perscan_far.py) | [`results/metrics_stage08_perscan_far.json`](../results/metrics_stage08_perscan_far.json) | Raw false pins **6.58 ± 1.21/scan**, 90.3% of absent scans ≥1 pin; heatmap-peak alarm **23.3% ± 12.7%** | **Two-stage confirmation required** — never alarm on raw candidates |
 | **1 prep** | Real-water validation plan | Pool/lake mannequin trial protocol: ~450–550 scans, ground truth, per-scan FAR, kill/pivot gate | — (protocol doc) | — | Protocol ready; no trials run yet | Next step — needs loaner/lab sonar + facility |
 
 ## How to read this
@@ -24,7 +25,8 @@ Lake mannequin data is **not** surf-zone evidence — see limitations in the
 - **Peak-inside-box** = fraction of 30 held-out human-body images per seed where
   the heatmap peak (the proposed pin) lands inside the ground-truth body box.
 - **FAR** = false-alarm rate on negative crops. Crop FAR is not a per-scan
-  rescuer alarm rate; that must be measured at track level in Stage 1.
+  rescuer alarm rate — Stage 0.8 measured it: raw pins on 90.3% of absent
+  scans, heatmap-peak alarm 23.3%; track-level confirmation still required.
 - Recommended system design from these results: two-stage — sensitive
   candidate detection (FAR ≤ 2% policy) → heatmap/multi-pod/temporal
   confirmation before a high-confidence pin. Never alarm on a single crop.

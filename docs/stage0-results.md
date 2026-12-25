@@ -248,3 +248,31 @@ figures embedded). Figures: `figures/stage07_dashboard.png`,
 `results/metrics_stage07_calibration.json`, code
 `src/run_stage07_calibration.py`, `src/make_report_pdf.py`.
 Runtime 38.8 s. Limitations unchanged: lake mannequin != surf swimmer.
+
+## Stage 0.8 — per-scan false alarms, target-absent scans (Dec 25, 2026)
+Saved Stage 0.6 models, no retraining. FAR≤2% threshold from validation
+crops only (thr 0.758/0.551/0.525 by seed), full sliding-window heatmap
+(~3,209 windows/scan) on a deterministic random sample of 100 held-out
+target-absent test scans/seed (of ~290 available; CPU-bound, ~3 s/scan).
+Every pin is false by construction. False pins = NMS-clustered
+(IoU>0.3) windows ≥ threshold; scan alarm = heatmap peak ≥ threshold.
+
+**Measured mean±std (3 seeds): clustered false pins/scan 6.58±1.21**
+(median-of-seeds 4.17, p95 23.1, max 42.7); **90.3%±5.5% of absent scans
+contain ≥1 raw false pin**; but **heatmap-peak scan alarm only
+23.3%±12.7%** (9/28/33% by seed). Median max-window prob on absent scans
+0.898, median heatmap peak 0.406.
+Reading: crop FAR≤2% does NOT translate to a clean per-scan alarm —
+with ~3,200 windows/scan, raw candidate pins are guaranteed. Heatmap
+fusion cuts scan alarms ~4×, and temporal/multi-pod confirmation must
+cut further before any rescuer-facing pin. This validates the two-stage
+design and sets the Stage 1 bar: measure false pins/scan in pool/lake
+clutter and tune confirmation (peak threshold, persistence, multi-pod
+agreement) to <1 false pin per 10 scans. Limits: UATD lake clutter
+(tyres/cages/balls/background), not surf/bubbles/rocks; sample 100/seed;
+near-duplicate frames may correlate scans; crop threshold applied to
+heatmap peak unchanged (peak-specific threshold not yet tuned — tuning
+it on these absent scans would need a separate validation set).
+Figure: `figures/stage08_dashboard.png`. Raw:
+`results/metrics_stage08_perscan_far.json`, code
+`src/run_stage08_perscan_far.py`. Runtime 909 s.
