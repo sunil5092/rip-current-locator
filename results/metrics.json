@@ -1,0 +1,55 @@
+{
+  "dataset": "UATD Test_1+Test_2 (figshare 21331143)",
+  "bath_note": "Bath archive 6.16GB zip, CC BY 4.0, full labels lost per README; not downloaded",
+  "images": 1600,
+  "human_images": 149,
+  "class_object_counts": {
+    "human body": 149,
+    "ball": 391,
+    "circle cage": 199,
+    "tyre": 243,
+    "square cage": 336,
+    "metal bucket": 11,
+    "plane": 270,
+    "cube": 340,
+    "cylinder": 93,
+    "rov": 300
+  },
+  "crops": 4076,
+  "positive_crops": 298,
+  "split": "grouped by image, stratified on human presence; 60/20/20 train/val/test",
+  "test_crops": 800,
+  "test_positive_crops": 60,
+  "model": "HistGradientBoosting on 48x48 normalized crop + gradient features, class-weighted, flip-augmented positives",
+  "metrics_val_threshold": {
+    "threshold": 0.0060694879046604725,
+    "precision": 0.7966101694915254,
+    "recall": 0.7833333333333333,
+    "f1": 0.7899159663865546,
+    "false_alarm_rate": 0.016216216216216217,
+    "tp": 47,
+    "fp": 12,
+    "fn": 13,
+    "tn": 728
+  },
+  "metrics_0p5": {
+    "threshold": 0.5,
+    "precision": 0.9333333333333333,
+    "recall": 0.4666666666666667,
+    "f1": 0.6222222222222222,
+    "false_alarm_rate": 0.002702702702702703,
+    "tp": 28,
+    "fp": 2,
+    "fn": 32,
+    "tn": 738
+  },
+  "roc_auc": 0.9779954954954955,
+  "average_precision": 0.8470647058129777,
+  "heatmap": {
+    "image": "UATD_Test_1/images/00233.bmp",
+    "peak_inside_gt": false,
+    "peak_to_gt_center_px": 176.8735423968209,
+    "windows": 3443
+  },
+  "runtime_s": 295.8
+}

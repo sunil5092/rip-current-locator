@@ -1,0 +1,360 @@
+{
+  "version": "v3",
+  "torch_version": "2.16.0+cpu",
+  "model": "SmallCNN 16/32/64 single-conv blocks (CPU-feasible), 48x48 crops, augmentation flip/brightness/noise/shift, class-weighted BCE, early stop on val AP",
+  "best_epoch": 29,
+  "best_val_ap": 0.7582746158691054,
+  "split": "same grouped-by-image 60/20/20, seed 42 as v1/v2",
+  "train_crops": 3486,
+  "positive_windows": 447,
+  "hard_negatives": 577,
+  "v1": {
+    "metrics": {
+      "threshold": 0.0060694879046604725,
+      "precision": 0.7966101694915254,
+      "recall": 0.7833333333333333,
+      "f1": 0.7899159663865546,
+      "false_alarm_rate": 0.016216216216216217,
+      "tp": 47,
+      "fp": 12,
+      "fn": 13,
+      "tn": 728
+    },
+    "roc_auc": 0.9779954954954955,
+    "ap": 0.8470647058129777
+  },
+  "v2": {
+    "metrics": {
+      "threshold": 0.2981608825466723,
+      "precision": 0.6444444444444445,
+      "recall": 0.48333333333333334,
+      "f1": 0.5523809523809524,
+      "false_alarm_rate": 0.021621621621621623,
+      "tp": 29,
+      "fp": 16,
+      "fn": 31,
+      "tn": 724
+    },
+    "roc_auc": 0.89240990990991,
+    "ap": 0.5997860752708962
+  },
+  "v3": {
+    "metrics": {
+      "threshold": 0.7455608248710632,
+      "precision": 0.8103448275862069,
+      "recall": 0.7833333333333333,
+      "f1": 0.7966101694915254,
+      "false_alarm_rate": 0.014864864864864866,
+      "tp": 47,
+      "fp": 11,
+      "fn": 13,
+      "tn": 729
+    },
+    "roc_auc": 0.9830630630630631,
+    "ap": 0.86019238913448,
+    "metrics_0p5": {
+      "threshold": 0.5,
+      "precision": 0.6666666666666666,
+      "recall": 0.9,
+      "f1": 0.7659574468085106,
+      "false_alarm_rate": 0.03648648648648649,
+      "tp": 54,
+      "fp": 27,
+      "fn": 6,
+      "tn": 713
+    }
+  },
+  "localization": {
+    "v1_area": {
+      "n": 30,
+      "peak_inside_rate": 0.4666666666666667,
+      "median_dist_px": 55.867125469735626,
+      "mean_dist_px": 138.13815047599368
+    },
+    "v2_center": {
+      "n": 30,
+      "peak_inside_rate": 0.5666666666666667,
+      "median_dist_px": 30.18588786711096,
+      "mean_dist_px": 132.80628876040763
+    },
+    "v3_cnn": {
+      "n": 30,
+      "peak_inside_rate": 0.8666666666666667,
+      "median_dist_px": 19.325246676998912,
+      "mean_dist_px": 53.91049744061687
+    }
+  },
+  "localization_per_image_v3": [
+    {
+      "image": "UATD_Test_1/images/00646.bmp",
+      "inside": true,
+      "dist_px": 23.30772404161333,
+      "peak": [
+        564,
+        508
+      ]
+    },
+    {
+      "image": "UATD_Test_1/images/00441.bmp",
+      "inside": true,
+      "dist_px": 3.605551275463989,
+      "peak": [
+        468,
+        484
+      ]
+    },
+    {
+      "image": "UATD_Test_1/images/00391.bmp",
+      "inside": true,
+      "dist_px": 20.615528128088304,
+      "peak": [
+        484,
+        500
+      ]
+    },
+    {
+      "image": "UATD_Test_1/images/00425.bmp",
+      "inside": true,
+      "dist_px": 16.00781059358212,
+      "peak": [
+        500,
+        508
+      ]
+    },
+    {
+      "image": "UATD_Test_1/images/00106.bmp",
+      "inside": true,
+      "dist_px": 6.708203932499369,
+      "peak": [
+        436,
+        516
+      ]
+    },
+    {
+      "image": "UATD_Test_1/images/00573.bmp",
+      "inside": true,
+      "dist_px": 13.200378782444085,
+      "peak": [
+        404,
+        436
+      ]
+    },
+    {
+      "image": "UATD_Test_1/images/00799.bmp",
+      "inside": true,
+      "dist_px": 17.0,
+      "peak": [
+        580,
+        1012
+      ]
+    },
+    {
+      "image": "UATD_Test_1/images/00108.bmp",
+      "inside": true,
+      "dist_px": 13.238202294873727,
+      "peak": [
+        660,
+        540
+      ]
+    },
+    {
+      "image": "UATD_Test_1/images/00270.bmp",
+      "inside": true,
+      "dist_px": 7.826237921249264,
+      "peak": [
+        740,
+        1084
+      ]
+    },
+    {
+      "image": "UATD_Test_1/images/00655.bmp",
+      "inside": true,
+      "dist_px": 38.27858409084641,
+      "peak": [
+        756,
+        1108
+      ]
+    },
+    {
+      "image": "UATD_Test_1/images/00210.bmp",
+      "inside": true,
+      "dist_px": 26.911893281595777,
+      "peak": [
+        756,
+        1108
+      ]
+    },
+    {
+      "image": "UATD_Test_1/images/00616.bmp",
+      "inside": true,
+      "dist_px": 37.0,
+      "peak": [
+        756,
+        1108
+      ]
+    },
+    {
+      "image": "UATD_Test_1/images/00359.bmp",
+      "inside": true,
+      "dist_px": 37.79219496139381,
+      "peak": [
+        756,
+        1140
+      ]
+    },
+    {
+      "image": "UATD_Test_1/images/00016.bmp",
+      "inside": true,
+      "dist_px": 24.12985702402731,
+      "peak": [
+        564,
+        1060
+      ]
+    },
+    {
+      "image": "UATD_Test_1/images/00442.bmp",
+      "inside": false,
+      "dist_px": 147.82760229402356,
+      "peak": [
+        388,
+        596
+      ]
+    },
+    {
+      "image": "UATD_Test_1/images/00525.bmp",
+      "inside": false,
+      "dist_px": 112.57108865068331,
+      "peak": [
+        532,
+        524
+      ]
+    },
+    {
+      "image": "UATD_Test_1/images/00695.bmp",
+      "inside": false,
+      "dist_px": 167.79824194549835,
+      "peak": [
+        532,
+        924
+      ]
+    },
+    {
+      "image": "UATD_Test_2/images/00621.bmp",
+      "inside": true,
+      "dist_px": 7.615773105863909,
+      "peak": [
+        468,
+        500
+      ]
+    },
+    {
+      "image": "UATD_Test_2/images/00303.bmp",
+      "inside": true,
+      "dist_px": 10.44030650891055,
+      "peak": [
+        404,
+        436
+      ]
+    },
+    {
+      "image": "UATD_Test_2/images/00064.bmp",
+      "inside": true,
+      "dist_px": 18.24828759089466,
+      "peak": [
+        436,
+        988
+      ]
+    },
+    {
+      "image": "UATD_Test_2/images/00562.bmp",
+      "inside": true,
+      "dist_px": 7.615773105863909,
+      "peak": [
+        564,
+        1012
+      ]
+    },
+    {
+      "image": "UATD_Test_2/images/00365.bmp",
+      "inside": true,
+      "dist_px": 20.402205763103165,
+      "peak": [
+        580,
+        1012
+      ]
+    },
+    {
+      "image": "UATD_Test_2/images/00794.bmp",
+      "inside": true,
+      "dist_px": 11.280514172678478,
+      "peak": [
+        580,
+        1012
+      ]
+    },
+    {
+      "image": "UATD_Test_2/images/00669.bmp",
+      "inside": true,
+      "dist_px": 13.009611831257688,
+      "peak": [
+        596,
+        508
+      ]
+    },
+    {
+      "image": "UATD_Test_2/images/00177.bmp",
+      "inside": true,
+      "dist_px": 20.615528128088304,
+      "peak": [
+        596,
+        516
+      ]
+    },
+    {
+      "image": "UATD_Test_2/images/00493.bmp",
+      "inside": true,
+      "dist_px": 6.18465843842649,
+      "peak": [
+        612,
+        540
+      ]
+    },
+    {
+      "image": "UATD_Test_2/images/00233.bmp",
+      "inside": true,
+      "dist_px": 30.01666203960727,
+      "peak": [
+        628,
+        548
+      ]
+    },
+    {
+      "image": "UATD_Test_2/images/00070.bmp",
+      "inside": true,
+      "dist_px": 21.70829334609241,
+      "peak": [
+        644,
+        540
+      ]
+    },
+    {
+      "image": "UATD_Test_2/images/00269.bmp",
+      "inside": false,
+      "dist_px": 726.0504459057925,
+      "peak": [
+        436,
+        516
+      ]
+    },
+    {
+      "image": "UATD_Test_2/images/00138.bmp",
+      "inside": true,
+      "dist_px": 10.307764064044152,
+      "peak": [
+        420,
+        916
+      ]
+    }
+  ],
+  "runtime_s": 602.1
+}

@@ -1,0 +1,67 @@
+# Rip-Current Locator
+
+**Portable multi-pod sonar research to locate a submerged rip-current victim — Stage 0 software proof.**
+
+When a swimmer is pulled out by a rip current and submerges, they become invisible to eyes, cameras, and drones. This project explores a portable system whose only job is to **detect and continuously locate** that submerged person in breaking surf, so human rescuers can go straight to a live GPS pin. Rescue itself stays with humans and existing craft.
+
+Proposed system: 2–3 floating sonar pods deployed near the last-seen point and predicted rip path, sonar heads below the aerated bubble layer, motion-corrected (GPS/compass/IMU/depth), with AI detection fused across pods and time into a probability heatmap and live pin with depth, drift, and confidence.
+
+> Status: research concept + Stage 0 software proof on open lake sonar data. **Not a built or validated rescue product.** No surf-zone performance is claimed.
+
+## Stage 0 results (measured, held-out)
+
+Dataset: UATD forward-looking sonar (Tritech Gemini, lake/shallow water), 1,600 images, 149 containing a human body. Grouped-by-image splits, thresholds chosen on validation only, 3 seeds for headline numbers.
+
+| Metric | Result |
+|---|---|
+| Precision | 0.767 ± 0.046 |
+| Recall | 0.761 ± 0.025 |
+| F1 | **0.764 ± 0.029** (validation false-alarm cap ≤ 2%) |
+| False-alarm rate | 1.86% ± 0.47% |
+| Heatmap peak inside ground-truth box | **90.0% ± 3.3%** (30 held-out human images/seed) |
+| Median peak-to-center distance | 14.8 ± 4.0 px |
+
+Key findings:
+- Hard-negative mining is essential: without it, localization fell to 60.0% ± 15.3%; with it, 90.0% ± 3.3%.
+- A validation false-alarm cap (≤2%) stabilizes the operating point better than max-F1 thresholding.
+- Recommended design is two-stage: sensitive candidate detection → heatmap/multi-pod/temporal confirmation before a high-confidence pin. Never alarm rescuers on a single detection.
+
+Tracking simulator (illustrative assumptions, not ocean measurements): 3 pods → median pin error 2.1 m, within 10 m 94% of the time; 1 pod → 7.0 m; surface-search baseline → 15.2 m with a far larger search area.
+
+Full methods, ablations, and error analysis: [`docs/technical-report.md`](docs/technical-report.md) and [`docs/stage0-results.md`](docs/stage0-results.md). Raw metrics: [`results/`](results/).
+
+## Honest limitations
+
+- Lake/shallow-water mannequin sonar ≠ surf-zone swimmer: no breaking waves, bubble clouds, rip drift, or victim motion in this data.
+- Crop classification + heatmap localization ≠ full-frame operational detection; per-scan/track-level false-alarm rate still must be measured.
+- Near-duplicate frames may inflate metrics; localization sample is 30 images/seed.
+- Simulator outputs depend on stated assumptions (detection probability, bubble dropouts, GPS/bearing noise).
+
+## Roadmap
+
+1. **Stage 0 (done):** detector + heatmap + tracking simulator in software (~$0, open data).
+2. **Stage 1 (protocol ready):** pool/lake mannequin trials with borrowed/loaner sonar — detection range, time-to-detect, pin error vs ground truth, per-scan false alarms. See [`docs/stage1-pool-lake-protocol.md`](docs/stage1-pool-lake-protocol.md).
+3. **Stage 2:** one motion-corrected pod in waves.
+4. **Stage 3:** three pods, controlled surf trials with lifeguard partners.
+5. **Stage 4:** custom sonar array only after data shows which frequency/waveform survives bubble clouds.
+
+## Reproduce
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+mkdir -p data
+curl -L -o data/UATD_Test_1.zip https://ndownloader.figshare.com/files/37857276
+curl -L -o data/UATD_Test_2.zip https://ndownloader.figshare.com/files/37857279
+.venv/bin/python src/run_stage0.py        # v1 baseline
+.venv/bin/python src/run_stage0_v3.py     # CNN detector
+.venv/bin/python src/tracking_sim.py      # multi-pod tracking simulator
+```
+
+Data: UATD, figshare article 21331143 (https://doi.org/10.6084/m9.figshare.21331143); Xie et al., *Scientific Data* 2022, https://doi.org/10.1038/s41597-022-01854-w. The figshare record lists no explicit dataset license — check before redistribution. Dataset, trained model binaries, and figure/video files are **not** included in this repository; figures regenerate via the scripts in `src/`.
+
+## Author
+
+Sunil Kumar Mekalaboina — independent researcher (MS computer science), Cape Girardeau, Missouri.
+Contact: sunilkumarmekalaboina@gmail.com
+
+Seeking: technical feedback, mentorship/collaboration, sonar equipment access for Stage 1 trials, lifeguard trial partners, and paid research roles / funded PhD pathways in sonar, underwater robotics, or coastal sensing.

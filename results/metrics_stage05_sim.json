@@ -1,0 +1,51 @@
+{
+ "stage": "0.5 tracking simulator v1",
+ "runs": 40,
+ "assumptions": {
+  "duration_s": 180,
+  "deploy_t_s": 20,
+  "scan_interval_s": 2,
+  "detection_prob_at_close_range": 0.78,
+  "sonar_range_m": 45,
+  "range_noise_m": 1.5,
+  "bearing_noise_deg": 3.0,
+  "pod_gps_noise_m": 0.8,
+  "false_alarm_prob_per_pod_scan": 0.05,
+  "bubble_dropout": "Markov burst per pod: enter 3%/scan, exit 25%/scan; Pd x0.15 in burst",
+  "rip_speed_m_s": "peak 1.2\u00b10.4 m/s, center 80\u00b110 m (true, unknown to filter), width 18 m",
+  "note": "Simulator assumptions are illustrative, anchored loosely to v3 detector recall/FAR; NOT measured surf performance."
+ },
+ "results": {
+  "three_pods": {
+   "median_err_60s": 1.8777758035470824,
+   "median_err_120s": 1.6796487506279856,
+   "median_err_180s": 4.095689609809746,
+   "median_err_post_deploy": 2.0980487438372792,
+   "frac_time_err_lt_10m_post": 0.9409937888198758,
+   "frac_time_err_lt_5m_post": 0.8729813664596273,
+   "median_area_120s_m2": 54.15805830905049,
+   "median_area_180s_m2": 226.3773925047749
+  },
+  "single_pod": {
+   "median_err_60s": 2.808531351499142,
+   "median_err_120s": 8.935177193476829,
+   "median_err_180s": 17.386333382387754,
+   "median_err_post_deploy": 7.026580899972089,
+   "frac_time_err_lt_10m_post": 0.6178571428571429,
+   "frac_time_err_lt_5m_post": 0.4062111801242236,
+   "median_area_120s_m2": 309.8544084370475,
+   "median_area_180s_m2": 585.2729963425495
+  },
+  "surface_baseline": {
+   "median_err_60s": 12.901760099038713,
+   "median_err_120s": 16.77171594769849,
+   "median_err_180s": 21.62526292283706,
+   "median_err_post_deploy": 15.154269427913388,
+   "frac_time_err_lt_10m_post": 0.3208074534161491,
+   "frac_time_err_lt_5m_post": 0.1253105590062112,
+   "median_area_120s_m2": 17203.36137105771,
+   "median_area_180s_m2": 35968.09429094955
+  }
+ },
+ "runtime_s": 50.39031910896301
+}
