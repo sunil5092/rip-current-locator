@@ -1,0 +1,227 @@
+{
+  "stage": "0.9 confirmation policy (validation-tuned, test once)",
+  "method": "Rule: heatmap peak>=peak_thr AND support (#windows>=FAR2 crop thr within 96px of peak)>=support_min AND peak-median margin>=margin_min. Grid searched on validation scans only (80 absent sample + all present/seed); test evaluated once (80 absent + all present/seed).",
+  "limits": "Single still scans: support/margin are persistence proxies, not temporal persistence. UATD lake clutter not surf. Present n~30/seed, wide CIs. Absent sampled 80/seed.",
+  "goal": "<1 false pin/10 scans (absent alarm <10%) while keeping confirmed-localized high",
+  "seeds": [
+    42,
+    7,
+    2026
+  ],
+  "summary": {
+    "test_absent_alarm": {
+      "mean": 0.4777777777777778,
+      "std": 0.17976321874848264,
+      "values": [
+        0.4,
+        0.35,
+        0.6833333333333333
+      ]
+    },
+    "test_false_per_10": {
+      "mean": 4.777777777777778,
+      "std": 1.7976321874848267,
+      "values": [
+        4.0,
+        3.5,
+        6.833333333333334
+      ]
+    },
+    "test_confirmed_localized": {
+      "mean": 0.7222222222222222,
+      "std": 0.15752718754175365,
+      "values": [
+        0.6,
+        0.6666666666666666,
+        0.9
+      ]
+    },
+    "test_present_confirmed": {
+      "mean": 0.7444444444444445,
+      "std": 0.1953155092360772,
+      "values": [
+        0.6,
+        0.6666666666666666,
+        0.9666666666666667
+      ]
+    },
+    "test_peak_inside": {
+      "mean": 0.8333333333333334,
+      "std": 0.06666666666666665,
+      "values": [
+        0.8333333333333334,
+        0.7666666666666667,
+        0.9
+      ]
+    },
+    "baseline08_absent_alarm": {
+      "mean": 0.4055555555555556,
+      "std": 0.16442942874387492,
+      "values": [
+        0.21666666666666667,
+        0.5166666666666667,
+        0.48333333333333334
+      ]
+    },
+    "baseline08_confirmed_localized": {
+      "mean": 0.5333333333333333,
+      "std": 0.43333333333333335,
+      "values": [
+        0.03333333333333333,
+        0.7666666666666667,
+        0.8
+      ]
+    },
+    "val_absent_alarm": {
+      "mean": 0.4055555555555556,
+      "std": 0.309719108105919,
+      "values": [
+        0.15,
+        0.31666666666666665,
+        0.75
+      ]
+    },
+    "val_confirmed_localized": {
+      "mean": 0.6777777777777777,
+      "std": 0.10715167512214398,
+      "values": [
+        0.6,
+        0.6333333333333333,
+        0.8
+      ]
+    }
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "crop_thr_far2": 0.7581819891929626,
+      "rule": {
+        "peak_thr": 0.3,
+        "support_min": 20,
+        "margin_min": 0.0
+      },
+      "validation": {
+        "absent_alarm_rate": 0.15,
+        "false_pins_per_10_scans": 1.5,
+        "present_confirmed_rate": 0.6,
+        "confirmed_localized_rate": 0.6,
+        "peak_inside_rate": 0.7666666666666667
+      },
+      "test": {
+        "absent_alarm_rate": 0.4,
+        "false_pins_per_10_scans": 4.0,
+        "present_confirmed_rate": 0.6,
+        "confirmed_localized_rate": 0.6,
+        "peak_inside_rate": 0.8333333333333334
+      },
+      "test_baseline_stage08": {
+        "absent_alarm_rate": 0.21666666666666667,
+        "false_pins_per_10_scans": 2.166666666666667,
+        "present_confirmed_rate": 0.06666666666666667,
+        "confirmed_localized_rate": 0.03333333333333333,
+        "peak_inside_rate": 0.8333333333333334
+      },
+      "test_baseline_peak50": {
+        "absent_alarm_rate": 0.6666666666666666,
+        "false_pins_per_10_scans": 6.666666666666666,
+        "present_confirmed_rate": 0.9666666666666667,
+        "confirmed_localized_rate": 0.8333333333333334,
+        "peak_inside_rate": 0.8333333333333334
+      },
+      "n": {
+        "val_absent": 60,
+        "val_present": 30,
+        "test_absent": 60,
+        "test_present": 30
+      }
+    },
+    {
+      "seed": 7,
+      "crop_thr_far2": 0.5512691736221313,
+      "rule": {
+        "peak_thr": 0.6,
+        "support_min": 20,
+        "margin_min": 0.0
+      },
+      "validation": {
+        "absent_alarm_rate": 0.31666666666666665,
+        "false_pins_per_10_scans": 3.1666666666666665,
+        "present_confirmed_rate": 0.7333333333333333,
+        "confirmed_localized_rate": 0.6333333333333333,
+        "peak_inside_rate": 0.7333333333333333
+      },
+      "test": {
+        "absent_alarm_rate": 0.35,
+        "false_pins_per_10_scans": 3.5,
+        "present_confirmed_rate": 0.6666666666666666,
+        "confirmed_localized_rate": 0.6666666666666666,
+        "peak_inside_rate": 0.7666666666666667
+      },
+      "test_baseline_stage08": {
+        "absent_alarm_rate": 0.5166666666666667,
+        "false_pins_per_10_scans": 5.166666666666667,
+        "present_confirmed_rate": 0.8333333333333334,
+        "confirmed_localized_rate": 0.7666666666666667,
+        "peak_inside_rate": 0.7666666666666667
+      },
+      "test_baseline_peak50": {
+        "absent_alarm_rate": 0.5833333333333334,
+        "false_pins_per_10_scans": 5.833333333333334,
+        "present_confirmed_rate": 0.9333333333333333,
+        "confirmed_localized_rate": 0.7666666666666667,
+        "peak_inside_rate": 0.7666666666666667
+      },
+      "n": {
+        "val_absent": 60,
+        "val_present": 30,
+        "test_absent": 60,
+        "test_present": 30
+      }
+    },
+    {
+      "seed": 2026,
+      "crop_thr_far2": 0.5246910452842712,
+      "rule": {
+        "peak_thr": 0.45,
+        "support_min": 8,
+        "margin_min": 0.0
+      },
+      "validation": {
+        "absent_alarm_rate": 0.75,
+        "false_pins_per_10_scans": 7.5,
+        "present_confirmed_rate": 0.9333333333333333,
+        "confirmed_localized_rate": 0.8,
+        "peak_inside_rate": 0.8333333333333334
+      },
+      "test": {
+        "absent_alarm_rate": 0.6833333333333333,
+        "false_pins_per_10_scans": 6.833333333333334,
+        "present_confirmed_rate": 0.9666666666666667,
+        "confirmed_localized_rate": 0.9,
+        "peak_inside_rate": 0.9
+      },
+      "test_baseline_stage08": {
+        "absent_alarm_rate": 0.48333333333333334,
+        "false_pins_per_10_scans": 4.833333333333333,
+        "present_confirmed_rate": 0.8333333333333334,
+        "confirmed_localized_rate": 0.8,
+        "peak_inside_rate": 0.9
+      },
+      "test_baseline_peak50": {
+        "absent_alarm_rate": 0.5666666666666667,
+        "false_pins_per_10_scans": 5.666666666666666,
+        "present_confirmed_rate": 0.9,
+        "confirmed_localized_rate": 0.8666666666666667,
+        "peak_inside_rate": 0.9
+      },
+      "n": {
+        "val_absent": 60,
+        "val_present": 30,
+        "test_absent": 60,
+        "test_present": 30
+      }
+    }
+  ],
+  "runtime_s": 1575.1,
+  "note": "Per-scan features omitted from repo copy for size; regenerate via src/run_stage09_confirmation.py"
+}

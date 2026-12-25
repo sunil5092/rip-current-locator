@@ -22,6 +22,7 @@ CNN architecture + training explained: [`docs/CNN-EXPLAINED.md`](docs/CNN-EXPLAI
 | 0.6 | Hard negatives × 3 seeds | **Pin 90.0%±3.3% in box** | Adopted (flip-TTA rejected) |
 | 0.7 | Calibration / threshold policy | **F1 0.764±0.029 at FAR ≤ 2%** | Operating point adopted |
 | 0.8 | Per-scan false alarms (absent scans) | Raw pins 6.58/scan; heatmap-peak alarm 23.3% | Two-stage confirmation required |
+| 0.9 | Single-scan confirmation policy | Absent alarm 47.8%, confirmed-localized 72.2% | **Rejected** — need temporal/multi-pod confirmation |
 | 1 prep | Pool/lake trial protocol | Protocol ready, trials not yet run | Next step |
 
 ## Stage 0 results (measured, held-out)

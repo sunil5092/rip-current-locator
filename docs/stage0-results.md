@@ -276,3 +276,22 @@ it on these absent scans would need a separate validation set).
 Figure: `figures/stage08_dashboard.png`. Raw:
 `results/metrics_stage08_perscan_far.json`, code
 `src/run_stage08_perscan_far.py`. Runtime 909 s.
+
+## Stage 0.9 — single-scan confirmation policy (Dec 25, 2026)
+Saved Stage 0.6 models. Confirmation rule (heatmap-peak threshold +
+support windows near peak + peak-margin) grid-searched on VALIDATION
+scans only (60 absent sample + 30 present/seed), evaluated once on test
+(60 absent + 30 present/seed). Fast vectorized crops (torch bilinear vs
+PIL in earlier stages; peak-inside 83.3%±6.7% here vs 90.0%±3.3% Stage
+0.6 — pipeline difference noted, comparisons within Stage 0.9 only).
+
+**Result: goal missed, rule rejected.** Test absent-scan alarm
+47.8%±18.0% (4.78 false/10 scans, goal <1/10), confirmed-localized
+72.2%±15.8%. Validation-tuned rules did not generalize (val alarm
+40.6%±31.0%); absent vs present scan features overlap heavily
+(heatmap peak ~0.55 vs ~0.64). Single-scan confirmation cannot fix
+per-scan false alarms. Next: temporal persistence + multi-pod agreement
+(real sequences/Stage 1), scan-level hard-negative mining from absent
+scans, better detector. Figure `figures/stage09_dashboard.png`, raw
+`results/metrics_stage09_confirmation.json`, code
+`src/run_stage09_confirmation.py`. Runtime 1576 s. Lake data, not surf.
