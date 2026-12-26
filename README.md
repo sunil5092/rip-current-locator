@@ -23,6 +23,7 @@ CNN architecture + training explained: [`docs/CNN-EXPLAINED.md`](docs/CNN-EXPLAI
 | 0.7 | Calibration / threshold policy | **F1 0.764±0.029 at FAR ≤ 2%** | Operating point adopted |
 | 0.8 | Per-scan false alarms (absent scans) | Raw pins 6.58/scan; heatmap-peak alarm 23.3% | Two-stage confirmation required |
 | 0.9 | Single-scan confirmation policy | Absent alarm 47.8%, confirmed-localized 72.2% | **Rejected** — need temporal/multi-pod confirmation |
+| 1.0 | Persistence + multi-pod agreement (*simulated*) | False track 2.4–5.3%, true 87.5% if false peaks rarely coincide | Conditionally supported — measure q/rho in Stage 1 |
 | 1 prep | Pool/lake trial protocol | Protocol ready, trials not yet run | Next step |
 
 ## Stage 0 results (measured, held-out)
