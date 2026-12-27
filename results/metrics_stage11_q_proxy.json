@@ -1,0 +1,5201 @@
+{
+  "stage": "1.1 q_false proxy: cross-model false-peak coincidence on shared never-trained-on absent scans",
+  "method": "3 saved Stage 0.6 seed models as proxy pods on identical UATD absent scans (val-or-test in all splits, in no training set); alarm = heatmap peak >= seed FAR<=2% thr (Stage 0.8), variant = Stage 0.9 rule; q_R pooled over alarming pairs",
+  "limits": "Same image/viewpoint for all proxy pods -> coincidence more likely than real pods at different angles (pessimistic q). Validation scans included (early stopping/thresholds saw them; weights never trained on them). Lake clutter, not surf/bubbles. Present n tiny. Real q/rho still require Stage 1 pool trials.",
+  "n_absent": 98,
+  "n_present": 6,
+  "thresholds": {
+    "42": 0.7581819891929626,
+    "7": 0.5512691736221313,
+    "2026": 0.5246910452842712
+  },
+  "rules09": {
+    "42": {
+      "peak_thr": 0.3,
+      "support_min": 20,
+      "margin_min": 0.0
+    },
+    "7": {
+      "peak_thr": 0.6,
+      "support_min": 20,
+      "margin_min": 0.0
+    },
+    "2026": {
+      "peak_thr": 0.45,
+      "support_min": 8,
+      "margin_min": 0.0
+    }
+  },
+  "alarm_peak": {
+    "per_seed_alarm_rate": {
+      "42": 0.1122,
+      "7": 0.5102,
+      "2026": 0.4694
+    },
+    "both_alarm_pairs": 61,
+    "pair_peak_dist_px": {
+      "median": 16.0,
+      "p25": 0.0,
+      "p75": 113.1
+    },
+    "q_by_radius": {
+      "64": {
+        "k": 42,
+        "n": 61,
+        "q": 0.6885,
+        "wilson95": [
+          0.5641,
+          0.7906
+        ]
+      },
+      "96": {
+        "k": 45,
+        "n": 61,
+        "q": 0.7377,
+        "wilson95": [
+          0.6156,
+          0.8316
+        ]
+      },
+      "128": {
+        "k": 47,
+        "n": 61,
+        "q": 0.7705,
+        "wilson95": [
+          0.6509,
+          0.8581
+        ]
+      },
+      "192": {
+        "k": 48,
+        "n": 61,
+        "q": 0.7869,
+        "wilson95": [
+          0.6688,
+          0.871
+        ]
+      }
+    },
+    "q_chance_shuffled": {
+      "64": 0.0272,
+      "96": 0.0392,
+      "128": 0.0538,
+      "192": 0.0893
+    },
+    "epoch_2of3_agree_R96": {
+      "k": 29,
+      "n": 98,
+      "rate": 0.2959,
+      "wilson95": [
+        0.2146,
+        0.3926
+      ]
+    }
+  },
+  "alarm_rule09": {
+    "per_seed_alarm_rate": {
+      "42": 0.2755,
+      "7": 0.2959,
+      "2026": 0.6224
+    },
+    "both_alarm_pairs": 74,
+    "pair_peak_dist_px": {
+      "median": 16.0,
+      "p25": 0.0,
+      "p75": 105.2
+    },
+    "q_by_radius": {
+      "64": {
+        "k": 51,
+        "n": 74,
+        "q": 0.6892,
+        "wilson95": [
+          0.5766,
+          0.7831
+        ]
+      },
+      "96": {
+        "k": 55,
+        "n": 74,
+        "q": 0.7432,
+        "wilson95": [
+          0.6335,
+          0.829
+        ]
+      },
+      "128": {
+        "k": 56,
+        "n": 74,
+        "q": 0.7568,
+        "wilson95": [
+          0.6479,
+          0.8402
+        ]
+      },
+      "192": {
+        "k": 56,
+        "n": 74,
+        "q": 0.7568,
+        "wilson95": [
+          0.6479,
+          0.8402
+        ]
+      }
+    },
+    "q_chance_shuffled": {
+      "64": 0.0302,
+      "96": 0.0455,
+      "128": 0.0633,
+      "192": 0.1065
+    },
+    "epoch_2of3_agree_R96": {
+      "k": 29,
+      "n": 98,
+      "rate": 0.2959,
+      "wilson95": [
+        0.2146,
+        0.3926
+      ]
+    }
+  },
+  "present_peak_inside_rate": {
+    "42": 0.6667,
+    "7": 0.6667,
+    "2026": 0.5
+  },
+  "per_scan": [
+    {
+      "image": "UATD_Test_1/images/00394.bmp",
+      "present": false,
+      "objects": [
+        "ball",
+        "circle cage"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.46730858087539673,
+          "heatmap_median": 0.00047075538896024227,
+          "peak_margin": 0.4668378233909607,
+          "support": 9,
+          "peak_xy": [
+            500,
+            948
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.37298688292503357,
+          "heatmap_median": 0.0005527216708287597,
+          "peak_margin": 0.37243416905403137,
+          "support": 13,
+          "peak_xy": [
+            660,
+            348
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.4538387954235077,
+          "heatmap_median": 5.5270924349315464e-05,
+          "peak_margin": 0.4537835121154785,
+          "support": 20,
+          "peak_xy": [
+            500,
+            948
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00792.bmp",
+      "present": false,
+      "objects": [
+        "square cage",
+        "ball"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.47591471672058105,
+          "heatmap_median": 0.0003226535045541823,
+          "peak_margin": 0.47559207677841187,
+          "support": 10,
+          "peak_xy": [
+            484,
+            956
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5173277854919434,
+          "heatmap_median": 0.0003439155116211623,
+          "peak_margin": 0.5169838666915894,
+          "support": 25,
+          "peak_xy": [
+            708,
+            372
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.5280777812004089,
+          "heatmap_median": 4.0181868826039135e-05,
+          "peak_margin": 0.5280376076698303,
+          "support": 22,
+          "peak_xy": [
+            484,
+            956
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00770.bmp",
+      "present": false,
+      "objects": [
+        "ball",
+        "tyre",
+        "square cage"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.7372466325759888,
+          "heatmap_median": 0.00046976812882348895,
+          "peak_margin": 0.7367768883705139,
+          "support": 12,
+          "peak_xy": [
+            20,
+            1092
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.788991391658783,
+          "heatmap_median": 0.0007113821338862181,
+          "peak_margin": 0.7882800102233887,
+          "support": 14,
+          "peak_xy": [
+            20,
+            1100
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.5640256404876709,
+          "heatmap_median": 4.539900692179799e-05,
+          "peak_margin": 0.563980221748352,
+          "support": 8,
+          "peak_xy": [
+            4,
+            1100
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00064.bmp",
+      "present": false,
+      "objects": [
+        "tyre",
+        "square cage",
+        "ball"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.5299986004829407,
+          "heatmap_median": 0.0024793888442218304,
+          "peak_margin": 0.5275192260742188,
+          "support": 3,
+          "peak_xy": [
+            20,
+            676
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5609467029571533,
+          "heatmap_median": 0.003074306296184659,
+          "peak_margin": 0.5578724145889282,
+          "support": 9,
+          "peak_xy": [
+            20,
+            684
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.378601998090744,
+          "heatmap_median": 0.0003399973502382636,
+          "peak_margin": 0.3782620131969452,
+          "support": 5,
+          "peak_xy": [
+            20,
+            692
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00209.bmp",
+      "present": false,
+      "objects": [
+        "circle cage",
+        "tyre"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.6988349556922913,
+          "heatmap_median": 0.0008593749953433871,
+          "peak_margin": 0.6979755759239197,
+          "support": 25,
+          "peak_xy": [
+            276,
+            756
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.7404364347457886,
+          "heatmap_median": 0.004113535396754742,
+          "peak_margin": 0.7363228797912598,
+          "support": 34,
+          "peak_xy": [
+            276,
+            756
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.7079617977142334,
+          "heatmap_median": 0.00015265162801370025,
+          "peak_margin": 0.7078091502189636,
+          "support": 31,
+          "peak_xy": [
+            276,
+            756
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00501.bmp",
+      "present": false,
+      "objects": [
+        "circle cage",
+        "tyre"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.3926078677177429,
+          "heatmap_median": 0.0006342763663269579,
+          "peak_margin": 0.3919735848903656,
+          "support": 4,
+          "peak_xy": [
+            196,
+            708
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.4456036686897278,
+          "heatmap_median": 0.0016492644790560007,
+          "peak_margin": 0.4439544081687927,
+          "support": 15,
+          "peak_xy": [
+            196,
+            708
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.5344821810722351,
+          "heatmap_median": 0.0001377799198962748,
+          "peak_margin": 0.5343443751335144,
+          "support": 24,
+          "peak_xy": [
+            196,
+            708
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00478.bmp",
+      "present": false,
+      "objects": [
+        "tyre",
+        "ball"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.6719104647636414,
+          "heatmap_median": 0.00028075758018530905,
+          "peak_margin": 0.6716297268867493,
+          "support": 21,
+          "peak_xy": [
+            420,
+            948
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.6091440320014954,
+          "heatmap_median": 0.00032685886253602803,
+          "peak_margin": 0.6088171601295471,
+          "support": 27,
+          "peak_xy": [
+            404,
+            948
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.5982872843742371,
+          "heatmap_median": 3.5809083783533424e-05,
+          "peak_margin": 0.598251461982727,
+          "support": 30,
+          "peak_xy": [
+            420,
+            948
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00219.bmp",
+      "present": false,
+      "objects": [
+        "ball"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.4896029233932495,
+          "heatmap_median": 0.0011542979627847672,
+          "peak_margin": 0.4884486198425293,
+          "support": 9,
+          "peak_xy": [
+            372,
+            724
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.4729978144168854,
+          "heatmap_median": 0.0025756615214049816,
+          "peak_margin": 0.4704221487045288,
+          "support": 21,
+          "peak_xy": [
+            372,
+            716
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.5148513913154602,
+          "heatmap_median": 0.00016019793110899627,
+          "peak_margin": 0.514691174030304,
+          "support": 21,
+          "peak_xy": [
+            372,
+            724
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00308.bmp",
+      "present": false,
+      "objects": [
+        "cube",
+        "ball"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.3915369510650635,
+          "heatmap_median": 0.001451405929401517,
+          "peak_margin": 0.3900855481624603,
+          "support": 3,
+          "peak_xy": [
+            300,
+            660
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.462157279253006,
+          "heatmap_median": 0.0018870527856051922,
+          "peak_margin": 0.4602702260017395,
+          "support": 19,
+          "peak_xy": [
+            292,
+            660
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.4470254182815552,
+          "heatmap_median": 0.0001378728193230927,
+          "peak_margin": 0.4468875527381897,
+          "support": 18,
+          "peak_xy": [
+            292,
+            660
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00001.bmp",
+      "present": false,
+      "objects": [
+        "ball",
+        "circle cage"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.48350369930267334,
+          "heatmap_median": 0.0016343452734872699,
+          "peak_margin": 0.48186933994293213,
+          "support": 9,
+          "peak_xy": [
+            484,
+            1524
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.49754980206489563,
+          "heatmap_median": 0.0016153035685420036,
+          "peak_margin": 0.49593448638916016,
+          "support": 16,
+          "peak_xy": [
+            484,
+            1532
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.3497634828090668,
+          "heatmap_median": 0.00010753150127129629,
+          "peak_margin": 0.34965595602989197,
+          "support": 7,
+          "peak_xy": [
+            484,
+            1524
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00590.bmp",
+      "present": false,
+      "objects": [
+        "circle cage",
+        "cylinder"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.26643386483192444,
+          "heatmap_median": 0.00027105939807370305,
+          "peak_margin": 0.26616281270980835,
+          "support": 2,
+          "peak_xy": [
+            484,
+            692
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.2924017608165741,
+          "heatmap_median": 0.0003579207113943994,
+          "peak_margin": 0.2920438349246979,
+          "support": 7,
+          "peak_xy": [
+            484,
+            692
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.2977382242679596,
+          "heatmap_median": 4.001499473815784e-05,
+          "peak_margin": 0.2976981997489929,
+          "support": 10,
+          "peak_xy": [
+            492,
+            692
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00624.bmp",
+      "present": false,
+      "objects": [
+        "cylinder",
+        "circle cage"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.5955683588981628,
+          "heatmap_median": 0.0018797200173139572,
+          "peak_margin": 0.5936886668205261,
+          "support": 13,
+          "peak_xy": [
+            388,
+            900
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.4914773106575012,
+          "heatmap_median": 0.0016397798899561167,
+          "peak_margin": 0.48983752727508545,
+          "support": 15,
+          "peak_xy": [
+            388,
+            900
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.4190768301486969,
+          "heatmap_median": 0.00016834898269735277,
+          "peak_margin": 0.4189084768295288,
+          "support": 12,
+          "peak_xy": [
+            388,
+            892
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00025.bmp",
+      "present": false,
+      "objects": [
+        "cylinder"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.40830299258232117,
+          "heatmap_median": 0.0004385107895359397,
+          "peak_margin": 0.4078644812107086,
+          "support": 4,
+          "peak_xy": [
+            484,
+            772
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.34326013922691345,
+          "heatmap_median": 0.00032347236992791295,
+          "peak_margin": 0.3429366648197174,
+          "support": 9,
+          "peak_xy": [
+            484,
+            772
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.3988799452781677,
+          "heatmap_median": 6.64926046738401e-05,
+          "peak_margin": 0.3988134562969208,
+          "support": 11,
+          "peak_xy": [
+            484,
+            772
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00358.bmp",
+      "present": false,
+      "objects": [
+        "square cage"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.558810293674469,
+          "heatmap_median": 0.006617107428610325,
+          "peak_margin": 0.5521931648254395,
+          "support": 10,
+          "peak_xy": [
+            756,
+            732
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.4715977907180786,
+          "heatmap_median": 0.009907618165016174,
+          "peak_margin": 0.46169018745422363,
+          "support": 19,
+          "peak_xy": [
+            740,
+            692
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.511125385761261,
+          "heatmap_median": 0.003209923394024372,
+          "peak_margin": 0.5079154372215271,
+          "support": 25,
+          "peak_xy": [
+            756,
+            724
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00739.bmp",
+      "present": false,
+      "objects": [
+        "square cage"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.4167996942996979,
+          "heatmap_median": 0.006764581426978111,
+          "peak_margin": 0.410035103559494,
+          "support": 3,
+          "peak_xy": [
+            308,
+            772
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.41459670662879944,
+          "heatmap_median": 0.008009621873497963,
+          "peak_margin": 0.4065870940685272,
+          "support": 12,
+          "peak_xy": [
+            756,
+            692
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.38422131538391113,
+          "heatmap_median": 0.002464034128934145,
+          "peak_margin": 0.38175728917121887,
+          "support": 13,
+          "peak_xy": [
+            308,
+            772
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00050.bmp",
+      "present": false,
+      "objects": [
+        "square cage"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.48972252011299133,
+          "heatmap_median": 0.006906554568558931,
+          "peak_margin": 0.4828159511089325,
+          "support": 13,
+          "peak_xy": [
+            756,
+            724
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.48995450139045715,
+          "heatmap_median": 0.00788632407784462,
+          "peak_margin": 0.48206818103790283,
+          "support": 20,
+          "peak_xy": [
+            756,
+            724
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.48250722885131836,
+          "heatmap_median": 0.0033800946548581123,
+          "peak_margin": 0.4791271388530731,
+          "support": 20,
+          "peak_xy": [
+            756,
+            724
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00622.bmp",
+      "present": false,
+      "objects": [
+        "square cage"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.4955032467842102,
+          "heatmap_median": 0.007020858116447926,
+          "peak_margin": 0.48848238587379456,
+          "support": 0,
+          "peak_xy": [
+            1020,
+            828
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5180238485336304,
+          "heatmap_median": 0.009574199095368385,
+          "peak_margin": 0.5084496736526489,
+          "support": 19,
+          "peak_xy": [
+            724,
+            676
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.4739317297935486,
+          "heatmap_median": 0.0035363961942493916,
+          "peak_margin": 0.4703953266143799,
+          "support": 18,
+          "peak_xy": [
+            740,
+            700
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00530.bmp",
+      "present": false,
+      "objects": [
+        "cube"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.5301734209060669,
+          "heatmap_median": 0.002749399980530143,
+          "peak_margin": 0.5274240374565125,
+          "support": 9,
+          "peak_xy": [
+            596,
+            1188
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5199680924415588,
+          "heatmap_median": 0.003417731961235404,
+          "peak_margin": 0.5165503621101379,
+          "support": 24,
+          "peak_xy": [
+            564,
+            956
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.4298216700553894,
+          "heatmap_median": 0.0002757776528596878,
+          "peak_margin": 0.42954587936401367,
+          "support": 12,
+          "peak_xy": [
+            596,
+            1180
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00408.bmp",
+      "present": false,
+      "objects": [
+        "cube",
+        "square cage"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.5314034819602966,
+          "heatmap_median": 0.0006227853009477258,
+          "peak_margin": 0.5307806730270386,
+          "support": 10,
+          "peak_xy": [
+            548,
+            1092
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.49554386734962463,
+          "heatmap_median": 0.0005703901406377554,
+          "peak_margin": 0.49497348070144653,
+          "support": 18,
+          "peak_xy": [
+            548,
+            1092
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.5142788887023926,
+          "heatmap_median": 0.0001253502123290673,
+          "peak_margin": 0.5141535401344299,
+          "support": 21,
+          "peak_xy": [
+            548,
+            1092
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00656.bmp",
+      "present": false,
+      "objects": [
+        "cube",
+        "square cage"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.49980080127716064,
+          "heatmap_median": 0.0005048125749453902,
+          "peak_margin": 0.4992959797382355,
+          "support": 7,
+          "peak_xy": [
+            524,
+            1092
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.45465242862701416,
+          "heatmap_median": 0.00035301910247653723,
+          "peak_margin": 0.4542994201183319,
+          "support": 16,
+          "peak_xy": [
+            484,
+            388
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.4615936577320099,
+          "heatmap_median": 8.006916323211044e-05,
+          "peak_margin": 0.46151357889175415,
+          "support": 18,
+          "peak_xy": [
+            516,
+            1100
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00141.bmp",
+      "present": false,
+      "objects": [
+        "plane"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.32507437467575073,
+          "heatmap_median": 0.0009540913160890341,
+          "peak_margin": 0.32412028312683105,
+          "support": 5,
+          "peak_xy": [
+            436,
+            812
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.4507496953010559,
+          "heatmap_median": 0.001409793272614479,
+          "peak_margin": 0.449339896440506,
+          "support": 16,
+          "peak_xy": [
+            332,
+            1372
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.0728355199098587,
+          "heatmap_median": 0.0001874380250228569,
+          "peak_margin": 0.0726480782032013,
+          "support": 2,
+          "peak_xy": [
+            308,
+            1380
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00073.bmp",
+      "present": false,
+      "objects": [
+        "square cage",
+        "cube"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.5292848944664001,
+          "heatmap_median": 0.004548720084130764,
+          "peak_margin": 0.5247361660003662,
+          "support": 12,
+          "peak_xy": [
+            468,
+            804
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.693869948387146,
+          "heatmap_median": 0.0034751519560813904,
+          "peak_margin": 0.6903948187828064,
+          "support": 8,
+          "peak_xy": [
+            1012,
+            884
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.4929134249687195,
+          "heatmap_median": 0.00052933010738343,
+          "peak_margin": 0.4923841059207916,
+          "support": 23,
+          "peak_xy": [
+            468,
+            812
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00743.bmp",
+      "present": false,
+      "objects": [
+        "tyre",
+        "cube",
+        "square cage"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.6854870915412903,
+          "heatmap_median": 0.0020200712606310844,
+          "peak_margin": 0.6834670305252075,
+          "support": 27,
+          "peak_xy": [
+            628,
+            1028
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.6177855134010315,
+          "heatmap_median": 0.0025207821745425463,
+          "peak_margin": 0.6152647137641907,
+          "support": 9,
+          "peak_xy": [
+            996,
+            876
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.6114158630371094,
+          "heatmap_median": 0.00031953450525179505,
+          "peak_margin": 0.6110963225364685,
+          "support": 30,
+          "peak_xy": [
+            500,
+            804
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00093.bmp",
+      "present": false,
+      "objects": [
+        "square cage",
+        "cube"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.5549671053886414,
+          "heatmap_median": 0.000913264462724328,
+          "peak_margin": 0.5540538430213928,
+          "support": 11,
+          "peak_xy": [
+            868,
+            804
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.6545200347900391,
+          "heatmap_median": 0.0009945292258635163,
+          "peak_margin": 0.6535255312919617,
+          "support": 31,
+          "peak_xy": [
+            876,
+            820
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.5710529088973999,
+          "heatmap_median": 0.0001722044835332781,
+          "peak_margin": 0.5708807110786438,
+          "support": 1,
+          "peak_xy": [
+            1020,
+            964
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00570.bmp",
+      "present": false,
+      "objects": [
+        "cube"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.8423643112182617,
+          "heatmap_median": 0.0017292429693043232,
+          "peak_margin": 0.8406350612640381,
+          "support": 9,
+          "peak_xy": [
+            4,
+            1332
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.7238841652870178,
+          "heatmap_median": 0.001772192888893187,
+          "peak_margin": 0.7221119999885559,
+          "support": 27,
+          "peak_xy": [
+            84,
+            1308
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.7883883714675903,
+          "heatmap_median": 0.00012217520270496607,
+          "peak_margin": 0.7882661819458008,
+          "support": 11,
+          "peak_xy": [
+            4,
+            1316
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00058.bmp",
+      "present": false,
+      "objects": [
+        "cube"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.572097897529602,
+          "heatmap_median": 0.010496959090232849,
+          "peak_margin": 0.561600923538208,
+          "support": 13,
+          "peak_xy": [
+            372,
+            1204
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5157920718193054,
+          "heatmap_median": 0.00908534787595272,
+          "peak_margin": 0.506706714630127,
+          "support": 19,
+          "peak_xy": [
+            308,
+            372
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.4344877302646637,
+          "heatmap_median": 0.0006482807220891118,
+          "peak_margin": 0.43383944034576416,
+          "support": 13,
+          "peak_xy": [
+            372,
+            1188
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00752.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.4895162880420685,
+          "heatmap_median": 5.8271132729714736e-05,
+          "peak_margin": 0.48945802450180054,
+          "support": 13,
+          "peak_xy": [
+            740,
+            404
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.8357741832733154,
+          "heatmap_median": 8.22839792817831e-05,
+          "peak_margin": 0.8356919288635254,
+          "support": 23,
+          "peak_xy": [
+            44,
+            1140
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.6693775057792664,
+          "heatmap_median": 1.7352114809909835e-05,
+          "peak_margin": 0.6693601608276367,
+          "support": 16,
+          "peak_xy": [
+            52,
+            1172
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00015.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.5331379771232605,
+          "heatmap_median": 5.580831566476263e-05,
+          "peak_margin": 0.5330821871757507,
+          "support": 14,
+          "peak_xy": [
+            724,
+            452
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5033003687858582,
+          "heatmap_median": 6.709354056511074e-05,
+          "peak_margin": 0.5032332539558411,
+          "support": 29,
+          "peak_xy": [
+            724,
+            452
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.49068552255630493,
+          "heatmap_median": 1.288532257603947e-05,
+          "peak_margin": 0.49067264795303345,
+          "support": 27,
+          "peak_xy": [
+            724,
+            452
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00603.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.7289462089538574,
+          "heatmap_median": 3.954589192289859e-05,
+          "peak_margin": 0.7289066910743713,
+          "support": 25,
+          "peak_xy": [
+            500,
+            612
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.7279757857322693,
+          "heatmap_median": 4.121222082176246e-05,
+          "peak_margin": 0.7279345989227295,
+          "support": 41,
+          "peak_xy": [
+            500,
+            612
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.6481184959411621,
+          "heatmap_median": 2.2554890165338293e-05,
+          "peak_margin": 0.648095965385437,
+          "support": 40,
+          "peak_xy": [
+            500,
+            628
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00705.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.5372531414031982,
+          "heatmap_median": 0.00013303985178936273,
+          "peak_margin": 0.5371201038360596,
+          "support": 12,
+          "peak_xy": [
+            788,
+            868
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.539181113243103,
+          "heatmap_median": 9.877185220830142e-05,
+          "peak_margin": 0.5390823483467102,
+          "support": 5,
+          "peak_xy": [
+            20,
+            1188
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.6070475578308105,
+          "heatmap_median": 1.744950350257568e-05,
+          "peak_margin": 0.6070300936698914,
+          "support": 37,
+          "peak_xy": [
+            868,
+            796
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00745.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.5597673058509827,
+          "heatmap_median": 2.0196388504700735e-05,
+          "peak_margin": 0.5597470998764038,
+          "support": 16,
+          "peak_xy": [
+            484,
+            964
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5618925094604492,
+          "heatmap_median": 1.0476091119926423e-05,
+          "peak_margin": 0.5618820190429688,
+          "support": 19,
+          "peak_xy": [
+            932,
+            1124
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.5343884825706482,
+          "heatmap_median": 3.823031875072047e-06,
+          "peak_margin": 0.5343846678733826,
+          "support": 29,
+          "peak_xy": [
+            748,
+            1116
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00334.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.747866153717041,
+          "heatmap_median": 0.00021426312741823494,
+          "peak_margin": 0.7476518750190735,
+          "support": 36,
+          "peak_xy": [
+            660,
+            212
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.7285105586051941,
+          "heatmap_median": 0.0003272414323873818,
+          "peak_margin": 0.7281833291053772,
+          "support": 40,
+          "peak_xy": [
+            724,
+            532
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.6683142781257629,
+          "heatmap_median": 0.00011147937038913369,
+          "peak_margin": 0.668202817440033,
+          "support": 30,
+          "peak_xy": [
+            724,
+            532
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00216.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.9086584448814392,
+          "heatmap_median": 0.02967667579650879,
+          "peak_margin": 0.8789817690849304,
+          "support": 53,
+          "peak_xy": [
+            724,
+            708
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.8847827315330505,
+          "heatmap_median": 0.028497803956270218,
+          "peak_margin": 0.8562849164009094,
+          "support": 63,
+          "peak_xy": [
+            724,
+            396
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.9005110263824463,
+          "heatmap_median": 0.021681739017367363,
+          "peak_margin": 0.878829300403595,
+          "support": 68,
+          "peak_xy": [
+            724,
+            708
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00260.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.6015239953994751,
+          "heatmap_median": 0.0003017793351318687,
+          "peak_margin": 0.6012222170829773,
+          "support": 11,
+          "peak_xy": [
+            52,
+            1452
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.6534958481788635,
+          "heatmap_median": 0.00012287523713894188,
+          "peak_margin": 0.6533729434013367,
+          "support": 23,
+          "peak_xy": [
+            84,
+            1468
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.5166202783584595,
+          "heatmap_median": 1.4869336155243218e-05,
+          "peak_margin": 0.5166054368019104,
+          "support": 18,
+          "peak_xy": [
+            564,
+            1308
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00504.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.6669235229492188,
+          "heatmap_median": 0.00040587130934000015,
+          "peak_margin": 0.6665176749229431,
+          "support": 29,
+          "peak_xy": [
+            820,
+            1460
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.7023537158966064,
+          "heatmap_median": 0.00020691478857770562,
+          "peak_margin": 0.7021468281745911,
+          "support": 34,
+          "peak_xy": [
+            196,
+            1732
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.5642060041427612,
+          "heatmap_median": 1.2894865903945174e-05,
+          "peak_margin": 0.5641931295394897,
+          "support": 35,
+          "peak_xy": [
+            212,
+            1396
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00556.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.7847803235054016,
+          "heatmap_median": 0.00020520732505246997,
+          "peak_margin": 0.7845751047134399,
+          "support": 38,
+          "peak_xy": [
+            564,
+            1076
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.7726452350616455,
+          "heatmap_median": 7.404701318591833e-05,
+          "peak_margin": 0.7725712060928345,
+          "support": 53,
+          "peak_xy": [
+            204,
+            1556
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.7409685850143433,
+          "heatmap_median": 9.362473065266386e-06,
+          "peak_margin": 0.7409592270851135,
+          "support": 50,
+          "peak_xy": [
+            580,
+            1044
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00067.bmp",
+      "present": false,
+      "objects": [
+        "plane"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.6807377338409424,
+          "heatmap_median": 0.004644650034606457,
+          "peak_margin": 0.6760931015014648,
+          "support": 26,
+          "peak_xy": [
+            564,
+            1148
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.6876524686813354,
+          "heatmap_median": 0.004550781566649675,
+          "peak_margin": 0.6831017136573792,
+          "support": 32,
+          "peak_xy": [
+            148,
+            484
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.5910307765007019,
+          "heatmap_median": 0.0025663375854492188,
+          "peak_margin": 0.5884644389152527,
+          "support": 32,
+          "peak_xy": [
+            548,
+            1228
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00734.bmp",
+      "present": false,
+      "objects": [
+        "plane"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.6721554398536682,
+          "heatmap_median": 0.005448075942695141,
+          "peak_margin": 0.6667073369026184,
+          "support": 22,
+          "peak_xy": [
+            564,
+            1148
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.6924711465835571,
+          "heatmap_median": 0.004385791718959808,
+          "peak_margin": 0.6880853772163391,
+          "support": 35,
+          "peak_xy": [
+            148,
+            500
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.5513858795166016,
+          "heatmap_median": 0.0030201454646885395,
+          "peak_margin": 0.5483657121658325,
+          "support": 27,
+          "peak_xy": [
+            564,
+            1140
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00599.bmp",
+      "present": false,
+      "objects": [
+        "plane"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.44619855284690857,
+          "heatmap_median": 0.0018019191920757294,
+          "peak_margin": 0.44439664483070374,
+          "support": 6,
+          "peak_xy": [
+            548,
+            1212
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5672579407691956,
+          "heatmap_median": 0.002933843992650509,
+          "peak_margin": 0.5643240809440613,
+          "support": 25,
+          "peak_xy": [
+            308,
+            772
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.3431837558746338,
+          "heatmap_median": 0.0010209608590230346,
+          "peak_margin": 0.3421627879142761,
+          "support": 8,
+          "peak_xy": [
+            308,
+            772
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00584.bmp",
+      "present": false,
+      "objects": [
+        "plane"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.6653264164924622,
+          "heatmap_median": 0.00027797342045232654,
+          "peak_margin": 0.6650484204292297,
+          "support": 26,
+          "peak_xy": [
+            564,
+            1140
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5826674699783325,
+          "heatmap_median": 0.0002926733286585659,
+          "peak_margin": 0.5823748111724854,
+          "support": 28,
+          "peak_xy": [
+            564,
+            1140
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.5733100771903992,
+          "heatmap_median": 0.00011351198190823197,
+          "peak_margin": 0.5731965899467468,
+          "support": 30,
+          "peak_xy": [
+            564,
+            1156
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00691.bmp",
+      "present": false,
+      "objects": [
+        "plane"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.7662608623504639,
+          "heatmap_median": 0.04351119324564934,
+          "peak_margin": 0.722749650478363,
+          "support": 27,
+          "peak_xy": [
+            260,
+            1476
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.7211373448371887,
+          "heatmap_median": 0.0461539551615715,
+          "peak_margin": 0.6749833822250366,
+          "support": 40,
+          "peak_xy": [
+            260,
+            1460
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.6266527771949768,
+          "heatmap_median": 0.01612396538257599,
+          "peak_margin": 0.610528826713562,
+          "support": 31,
+          "peak_xy": [
+            260,
+            1460
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00749.bmp",
+      "present": false,
+      "objects": [
+        "plane"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.48317959904670715,
+          "heatmap_median": 0.006268247961997986,
+          "peak_margin": 0.47691136598587036,
+          "support": 8,
+          "peak_xy": [
+            276,
+            1332
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5687597990036011,
+          "heatmap_median": 0.006068454124033451,
+          "peak_margin": 0.562691330909729,
+          "support": 25,
+          "peak_xy": [
+            276,
+            1316
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.39236316084861755,
+          "heatmap_median": 0.00314813363365829,
+          "peak_margin": 0.38921502232551575,
+          "support": 12,
+          "peak_xy": [
+            276,
+            1332
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00339.bmp",
+      "present": false,
+      "objects": [
+        "plane"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.6577629446983337,
+          "heatmap_median": 0.005246034823358059,
+          "peak_margin": 0.6525169014930725,
+          "support": 18,
+          "peak_xy": [
+            276,
+            1348
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5715168714523315,
+          "heatmap_median": 0.0071522556245327,
+          "peak_margin": 0.5643646121025085,
+          "support": 24,
+          "peak_xy": [
+            276,
+            1364
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.5302232503890991,
+          "heatmap_median": 0.0035078576765954494,
+          "peak_margin": 0.5267153978347778,
+          "support": 23,
+          "peak_xy": [
+            276,
+            1348
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00784.bmp",
+      "present": false,
+      "objects": [
+        "cube"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.4299207329750061,
+          "heatmap_median": 0.0031426982022821903,
+          "peak_margin": 0.42677804827690125,
+          "support": 6,
+          "peak_xy": [
+            548,
+            340
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5039257407188416,
+          "heatmap_median": 0.0045455750077962875,
+          "peak_margin": 0.4993801712989807,
+          "support": 32,
+          "peak_xy": [
+            372,
+            1172
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.055086877197027206,
+          "heatmap_median": 0.0005200097220949829,
+          "peak_margin": 0.054566867649555206,
+          "support": 0,
+          "peak_xy": [
+            588,
+            636
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00080.bmp",
+      "present": false,
+      "objects": [
+        "cube"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.4918600618839264,
+          "heatmap_median": 0.001467622583732009,
+          "peak_margin": 0.49039244651794434,
+          "support": 11,
+          "peak_xy": [
+            132,
+            100
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.4597412645816803,
+          "heatmap_median": 0.0016625230200588703,
+          "peak_margin": 0.4580787420272827,
+          "support": 24,
+          "peak_xy": [
+            676,
+            1396
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.3622637987136841,
+          "heatmap_median": 0.0001848072570282966,
+          "peak_margin": 0.362078994512558,
+          "support": 13,
+          "peak_xy": [
+            132,
+            108
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00730.bmp",
+      "present": false,
+      "objects": [
+        "plane"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.230586975812912,
+          "heatmap_median": 0.00041932385647669435,
+          "peak_margin": 0.23016765713691711,
+          "support": 0,
+          "peak_xy": [
+            148,
+            1108
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.3164287507534027,
+          "heatmap_median": 0.0005216321442276239,
+          "peak_margin": 0.3159071207046509,
+          "support": 8,
+          "peak_xy": [
+            148,
+            1084
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.11477622389793396,
+          "heatmap_median": 5.1186518248869106e-05,
+          "peak_margin": 0.1147250384092331,
+          "support": 0,
+          "peak_xy": [
+            132,
+            1092
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00397.bmp",
+      "present": false,
+      "objects": [
+        "plane"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.12572716176509857,
+          "heatmap_median": 0.0010062375804409385,
+          "peak_margin": 0.12472092360258102,
+          "support": 0,
+          "peak_xy": [
+            260,
+            372
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.07560338824987411,
+          "heatmap_median": 0.001159421168267727,
+          "peak_margin": 0.07444396615028381,
+          "support": 1,
+          "peak_xy": [
+            260,
+            356
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.004208697006106377,
+          "heatmap_median": 0.0001214020885527134,
+          "peak_margin": 0.004087294917553663,
+          "support": 0,
+          "peak_xy": [
+            268,
+            356
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00588.bmp",
+      "present": false,
+      "objects": [
+        "square cage",
+        "ball"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.4226914048194885,
+          "heatmap_median": 0.00028638733783736825,
+          "peak_margin": 0.4224050045013428,
+          "support": 5,
+          "peak_xy": [
+            500,
+            980
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.4519035220146179,
+          "heatmap_median": 0.00032662879675626755,
+          "peak_margin": 0.4515768885612488,
+          "support": 20,
+          "peak_xy": [
+            660,
+            500
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.5255647301673889,
+          "heatmap_median": 3.9652324630878866e-05,
+          "peak_margin": 0.5255250930786133,
+          "support": 26,
+          "peak_xy": [
+            500,
+            980
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00663.bmp",
+      "present": false,
+      "objects": [
+        "square cage",
+        "ball"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.6262379884719849,
+          "heatmap_median": 0.000728752464056015,
+          "peak_margin": 0.6255092620849609,
+          "support": 8,
+          "peak_xy": [
+            20,
+            572
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5926427841186523,
+          "heatmap_median": 0.0010874751023948193,
+          "peak_margin": 0.5915552973747253,
+          "support": 11,
+          "peak_xy": [
+            20,
+            580
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.42362964153289795,
+          "heatmap_median": 0.00010656304948497564,
+          "peak_margin": 0.42352306842803955,
+          "support": 14,
+          "peak_xy": [
+            468,
+            612
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00782.bmp",
+      "present": false,
+      "objects": [
+        "tyre"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.5207123756408691,
+          "heatmap_median": 0.00033927959157153964,
+          "peak_margin": 0.5203731060028076,
+          "support": 14,
+          "peak_xy": [
+            468,
+            196
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5517004728317261,
+          "heatmap_median": 0.0002901369007304311,
+          "peak_margin": 0.5514103174209595,
+          "support": 30,
+          "peak_xy": [
+            468,
+            196
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.34054484963417053,
+          "heatmap_median": 2.3836357286199927e-05,
+          "peak_margin": 0.3405210077762604,
+          "support": 10,
+          "peak_xy": [
+            628,
+            836
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00264.bmp",
+      "present": false,
+      "objects": [
+        "ball",
+        "circle cage"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.35231950879096985,
+          "heatmap_median": 0.00013919488992542028,
+          "peak_margin": 0.3521803021430969,
+          "support": 5,
+          "peak_xy": [
+            532,
+            596
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.4500744342803955,
+          "heatmap_median": 9.831413626670837e-05,
+          "peak_margin": 0.4499761164188385,
+          "support": 15,
+          "peak_xy": [
+            564,
+            988
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.4543488621711731,
+          "heatmap_median": 8.363494998775423e-06,
+          "peak_margin": 0.45434048771858215,
+          "support": 16,
+          "peak_xy": [
+            564,
+            996
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00653.bmp",
+      "present": false,
+      "objects": [
+        "tyre",
+        "circle cage"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.46952539682388306,
+          "heatmap_median": 5.425401104730554e-05,
+          "peak_margin": 0.46947115659713745,
+          "support": 10,
+          "peak_xy": [
+            356,
+            980
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.4352625906467438,
+          "heatmap_median": 2.2058249669498764e-05,
+          "peak_margin": 0.4352405369281769,
+          "support": 17,
+          "peak_xy": [
+            356,
+            980
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.49815624952316284,
+          "heatmap_median": 3.859472599287983e-06,
+          "peak_margin": 0.49815237522125244,
+          "support": 20,
+          "peak_xy": [
+            356,
+            980
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00535.bmp",
+      "present": false,
+      "objects": [
+        "tyre",
+        "ball"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.6134544610977173,
+          "heatmap_median": 0.00023727533698547632,
+          "peak_margin": 0.6132171750068665,
+          "support": 16,
+          "peak_xy": [
+            308,
+            980
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5960953831672668,
+          "heatmap_median": 0.0002629132359288633,
+          "peak_margin": 0.5958324670791626,
+          "support": 25,
+          "peak_xy": [
+            420,
+            692
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.5771299600601196,
+          "heatmap_median": 3.123877104371786e-05,
+          "peak_margin": 0.5770987272262573,
+          "support": 28,
+          "peak_xy": [
+            420,
+            684
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00236.bmp",
+      "present": false,
+      "objects": [
+        "cube"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.18249131739139557,
+          "heatmap_median": 0.00010468732216395438,
+          "peak_margin": 0.1823866367340088,
+          "support": 1,
+          "peak_xy": [
+            340,
+            348
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.13321547210216522,
+          "heatmap_median": 0.0002515740634407848,
+          "peak_margin": 0.1329638957977295,
+          "support": 2,
+          "peak_xy": [
+            276,
+            260
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.07379812002182007,
+          "heatmap_median": 3.409114287933335e-05,
+          "peak_margin": 0.07376402616500854,
+          "support": 0,
+          "peak_xy": [
+            404,
+            580
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00419.bmp",
+      "present": false,
+      "objects": [
+        "ball"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.5352675318717957,
+          "heatmap_median": 0.0016200278187170625,
+          "peak_margin": 0.5336474776268005,
+          "support": 15,
+          "peak_xy": [
+            436,
+            724
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.4536263346672058,
+          "heatmap_median": 0.002698045689612627,
+          "peak_margin": 0.45092830061912537,
+          "support": 17,
+          "peak_xy": [
+            436,
+            716
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.5176878571510315,
+          "heatmap_median": 0.00024930041399784386,
+          "peak_margin": 0.517438530921936,
+          "support": 26,
+          "peak_xy": [
+            436,
+            724
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00329.bmp",
+      "present": false,
+      "objects": [
+        "cube",
+        "ball"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.3309476971626282,
+          "heatmap_median": 0.002258019521832466,
+          "peak_margin": 0.32868966460227966,
+          "support": 2,
+          "peak_xy": [
+            596,
+            756
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.29453712701797485,
+          "heatmap_median": 0.003225320717319846,
+          "peak_margin": 0.2913118004798889,
+          "support": 7,
+          "peak_xy": [
+            260,
+            244
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.3797878324985504,
+          "heatmap_median": 0.00047796114813536406,
+          "peak_margin": 0.37930986285209656,
+          "support": 13,
+          "peak_xy": [
+            596,
+            756
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00703.bmp",
+      "present": false,
+      "objects": [
+        "circle cage",
+        "ball",
+        "cube"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.37915533781051636,
+          "heatmap_median": 0.0013445836957544088,
+          "peak_margin": 0.3778107464313507,
+          "support": 4,
+          "peak_xy": [
+            332,
+            220
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.4593386650085449,
+          "heatmap_median": 0.002568534342572093,
+          "peak_margin": 0.456770122051239,
+          "support": 20,
+          "peak_xy": [
+            308,
+            212
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.2999485731124878,
+          "heatmap_median": 0.000371962902136147,
+          "peak_margin": 0.29957661032676697,
+          "support": 6,
+          "peak_xy": [
+            436,
+            580
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00309.bmp",
+      "present": false,
+      "objects": [
+        "circle cage",
+        "ball"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.3061884641647339,
+          "heatmap_median": 0.0023290771059691906,
+          "peak_margin": 0.3038593828678131,
+          "support": 0,
+          "peak_xy": [
+            276,
+            1092
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.34013035893440247,
+          "heatmap_median": 0.0032394202426075935,
+          "peak_margin": 0.33689093589782715,
+          "support": 8,
+          "peak_xy": [
+            276,
+            1092
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.24235975742340088,
+          "heatmap_median": 0.00013097914052195847,
+          "peak_margin": 0.24222877621650696,
+          "support": 3,
+          "peak_xy": [
+            276,
+            1092
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00798.bmp",
+      "present": false,
+      "objects": [
+        "ball",
+        "circle cage"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.46630141139030457,
+          "heatmap_median": 0.000680169090628624,
+          "peak_margin": 0.4656212329864502,
+          "support": 8,
+          "peak_xy": [
+            308,
+            772
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.45557576417922974,
+          "heatmap_median": 0.0009364917641505599,
+          "peak_margin": 0.4546392858028412,
+          "support": 16,
+          "peak_xy": [
+            308,
+            772
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.4771787226200104,
+          "heatmap_median": 0.0001306832127738744,
+          "peak_margin": 0.47704803943634033,
+          "support": 20,
+          "peak_xy": [
+            308,
+            772
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00368.bmp",
+      "present": false,
+      "objects": [
+        "circle cage"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.4036698341369629,
+          "heatmap_median": 0.0003680228837765753,
+          "peak_margin": 0.40330180525779724,
+          "support": 6,
+          "peak_xy": [
+            436,
+            372
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.44551870226860046,
+          "heatmap_median": 0.0003467267379164696,
+          "peak_margin": 0.445171982049942,
+          "support": 14,
+          "peak_xy": [
+            436,
+            372
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.20536686480045319,
+          "heatmap_median": 7.354760600719601e-05,
+          "peak_margin": 0.20529331266880035,
+          "support": 0,
+          "peak_xy": [
+            356,
+            724
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00764.bmp",
+      "present": false,
+      "objects": [
+        "square cage"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.6393648982048035,
+          "heatmap_median": 0.009548580273985863,
+          "peak_margin": 0.6298162937164307,
+          "support": 19,
+          "peak_xy": [
+            740,
+            708
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.6232537031173706,
+          "heatmap_median": 0.009829923510551453,
+          "peak_margin": 0.613423764705658,
+          "support": 32,
+          "peak_xy": [
+            740,
+            700
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.620664119720459,
+          "heatmap_median": 0.0037337876856327057,
+          "peak_margin": 0.6169303059577942,
+          "support": 32,
+          "peak_xy": [
+            756,
+            724
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00094.bmp",
+      "present": false,
+      "objects": [
+        "square cage"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.44000592827796936,
+          "heatmap_median": 0.007116594351828098,
+          "peak_margin": 0.43288934230804443,
+          "support": 7,
+          "peak_xy": [
+            772,
+            724
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.4414321780204773,
+          "heatmap_median": 0.008661838248372078,
+          "peak_margin": 0.43277034163475037,
+          "support": 14,
+          "peak_xy": [
+            756,
+            692
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.41363638639450073,
+          "heatmap_median": 0.003734410274773836,
+          "peak_margin": 0.4099019765853882,
+          "support": 14,
+          "peak_xy": [
+            756,
+            692
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00073.bmp",
+      "present": false,
+      "objects": [
+        "square cage"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.5321205258369446,
+          "heatmap_median": 0.003549687098711729,
+          "peak_margin": 0.528570830821991,
+          "support": 12,
+          "peak_xy": [
+            740,
+            708
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.49548467993736267,
+          "heatmap_median": 0.005797375459223986,
+          "peak_margin": 0.4896872937679291,
+          "support": 20,
+          "peak_xy": [
+            740,
+            708
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.5387697219848633,
+          "heatmap_median": 0.0017496480140835047,
+          "peak_margin": 0.5370200872421265,
+          "support": 25,
+          "peak_xy": [
+            756,
+            724
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00575.bmp",
+      "present": false,
+      "objects": [
+        "square cage"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.400051087141037,
+          "heatmap_median": 0.0075276559218764305,
+          "peak_margin": 0.3925234377384186,
+          "support": 5,
+          "peak_xy": [
+            804,
+            756
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.47697004675865173,
+          "heatmap_median": 0.009552746079862118,
+          "peak_margin": 0.46741729974746704,
+          "support": 23,
+          "peak_xy": [
+            772,
+            724
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.3860631585121155,
+          "heatmap_median": 0.0034228377044200897,
+          "peak_margin": 0.3826403319835663,
+          "support": 14,
+          "peak_xy": [
+            788,
+            740
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00500.bmp",
+      "present": false,
+      "objects": [
+        "square cage"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.458303838968277,
+          "heatmap_median": 0.005139772314578295,
+          "peak_margin": 0.45316407084465027,
+          "support": 5,
+          "peak_xy": [
+            820,
+            788
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.4029100835323334,
+          "heatmap_median": 0.007814264856278896,
+          "peak_margin": 0.3950958251953125,
+          "support": 17,
+          "peak_xy": [
+            740,
+            692
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.4103105068206787,
+          "heatmap_median": 0.002657334553077817,
+          "peak_margin": 0.40765318274497986,
+          "support": 20,
+          "peak_xy": [
+            788,
+            756
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00409.bmp",
+      "present": false,
+      "objects": [
+        "square cage"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.46351638436317444,
+          "heatmap_median": 0.006280960515141487,
+          "peak_margin": 0.4572354257106781,
+          "support": 10,
+          "peak_xy": [
+            756,
+            724
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.4835943281650543,
+          "heatmap_median": 0.010368641465902328,
+          "peak_margin": 0.4732256829738617,
+          "support": 22,
+          "peak_xy": [
+            740,
+            692
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.4637123942375183,
+          "heatmap_median": 0.0031372702214866877,
+          "peak_margin": 0.460575133562088,
+          "support": 17,
+          "peak_xy": [
+            756,
+            708
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00286.bmp",
+      "present": false,
+      "objects": [
+        "square cage",
+        "cube"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.40663424134254456,
+          "heatmap_median": 1.5655765309929848e-05,
+          "peak_margin": 0.406618595123291,
+          "support": 3,
+          "peak_xy": [
+            436,
+            868
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.39476433396339417,
+          "heatmap_median": 1.4851520063530188e-05,
+          "peak_margin": 0.3947494924068451,
+          "support": 15,
+          "peak_xy": [
+            404,
+            516
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.37001046538352966,
+          "heatmap_median": 5.28193641002872e-06,
+          "peak_margin": 0.37000519037246704,
+          "support": 9,
+          "peak_xy": [
+            500,
+            964
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00675.bmp",
+      "present": false,
+      "objects": [
+        "square cage",
+        "cube"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.6371942758560181,
+          "heatmap_median": 0.00044869299745187163,
+          "peak_margin": 0.6367455720901489,
+          "support": 20,
+          "peak_xy": [
+            452,
+            756
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5914949774742126,
+          "heatmap_median": 0.0003915077249985188,
+          "peak_margin": 0.5911034941673279,
+          "support": 29,
+          "peak_xy": [
+            452,
+            764
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.5272213816642761,
+          "heatmap_median": 2.167416641896125e-05,
+          "peak_margin": 0.5271996855735779,
+          "support": 25,
+          "peak_xy": [
+            452,
+            756
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00543.bmp",
+      "present": false,
+      "objects": [
+        "tyre",
+        "cube",
+        "square cage"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.6015512943267822,
+          "heatmap_median": 0.0022117923945188522,
+          "peak_margin": 0.599339485168457,
+          "support": 17,
+          "peak_xy": [
+            532,
+            1012
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5964310765266418,
+          "heatmap_median": 0.0023563902359455824,
+          "peak_margin": 0.5940746665000916,
+          "support": 10,
+          "peak_xy": [
+            996,
+            860
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.5213983654975891,
+          "heatmap_median": 0.0003625678946264088,
+          "peak_margin": 0.5210357904434204,
+          "support": 29,
+          "peak_xy": [
+            532,
+            1012
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00565.bmp",
+      "present": false,
+      "objects": [
+        "square cage",
+        "cube",
+        "tyre"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.8871778249740601,
+          "heatmap_median": 0.0035379957407712936,
+          "peak_margin": 0.8836398124694824,
+          "support": 45,
+          "peak_xy": [
+            708,
+            852
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.7808510661125183,
+          "heatmap_median": 0.004116003401577473,
+          "peak_margin": 0.7767350673675537,
+          "support": 48,
+          "peak_xy": [
+            708,
+            836
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.8081320524215698,
+          "heatmap_median": 0.0010062394430860877,
+          "peak_margin": 0.8071258068084717,
+          "support": 48,
+          "peak_xy": [
+            708,
+            852
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00624.bmp",
+      "present": false,
+      "objects": [
+        "cube"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.411324679851532,
+          "heatmap_median": 0.0004630345501936972,
+          "peak_margin": 0.41086164116859436,
+          "support": 9,
+          "peak_xy": [
+            500,
+            532
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.38088929653167725,
+          "heatmap_median": 0.0006284655537456274,
+          "peak_margin": 0.3802608251571655,
+          "support": 11,
+          "peak_xy": [
+            308,
+            532
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.2456422597169876,
+          "heatmap_median": 9.5994102593977e-05,
+          "peak_margin": 0.24554626643657684,
+          "support": 1,
+          "peak_xy": [
+            436,
+            884
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00652.bmp",
+      "present": false,
+      "objects": [
+        "cube"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.6950185894966125,
+          "heatmap_median": 0.0012915758416056633,
+          "peak_margin": 0.6937270164489746,
+          "support": 18,
+          "peak_xy": [
+            460,
+            1156
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5475573539733887,
+          "heatmap_median": 0.001494566211476922,
+          "peak_margin": 0.5460627675056458,
+          "support": 18,
+          "peak_xy": [
+            460,
+            1156
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.5493959784507751,
+          "heatmap_median": 0.0001494145835749805,
+          "peak_margin": 0.5492465496063232,
+          "support": 20,
+          "peak_xy": [
+            460,
+            1156
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00640.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.797447681427002,
+          "heatmap_median": 0.0017228361684828997,
+          "peak_margin": 0.7957248687744141,
+          "support": 1,
+          "peak_xy": [
+            1012,
+            1252
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.9697362184524536,
+          "heatmap_median": 0.0027114846743643284,
+          "peak_margin": 0.9670247435569763,
+          "support": 6,
+          "peak_xy": [
+            1012,
+            1204
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.9035818576812744,
+          "heatmap_median": 0.00040893699042499065,
+          "peak_margin": 0.9031729102134705,
+          "support": 2,
+          "peak_xy": [
+            1012,
+            1236
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00595.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.7003549933433533,
+          "heatmap_median": 6.620884960284457e-05,
+          "peak_margin": 0.7002887725830078,
+          "support": 0,
+          "peak_xy": [
+            1012,
+            1252
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.9829490184783936,
+          "heatmap_median": 6.440529250539839e-05,
+          "peak_margin": 0.9828845858573914,
+          "support": 1,
+          "peak_xy": [
+            1012,
+            1252
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.8100311756134033,
+          "heatmap_median": 1.2856555258622393e-05,
+          "peak_margin": 0.8100183010101318,
+          "support": 1,
+          "peak_xy": [
+            1012,
+            1252
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00388.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.7198798656463623,
+          "heatmap_median": 2.9296545108081773e-05,
+          "peak_margin": 0.7198505401611328,
+          "support": 27,
+          "peak_xy": [
+            452,
+            636
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.7895848155021667,
+          "heatmap_median": 4.0438466385239735e-05,
+          "peak_margin": 0.789544403553009,
+          "support": 6,
+          "peak_xy": [
+            1012,
+            1204
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.7185925841331482,
+          "heatmap_median": 6.353327080432791e-06,
+          "peak_margin": 0.7185862064361572,
+          "support": 40,
+          "peak_xy": [
+            452,
+            644
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00319.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.5745614171028137,
+          "heatmap_median": 4.435305527294986e-05,
+          "peak_margin": 0.5745170712471008,
+          "support": 1,
+          "peak_xy": [
+            1020,
+            804
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.8680524826049805,
+          "heatmap_median": 5.272800990496762e-05,
+          "peak_margin": 0.8679997324943542,
+          "support": 13,
+          "peak_xy": [
+            20,
+            1172
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.7438116073608398,
+          "heatmap_median": 7.358908078458626e-06,
+          "peak_margin": 0.7438042759895325,
+          "support": 9,
+          "peak_xy": [
+            20,
+            1180
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00132.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.6428619027137756,
+          "heatmap_median": 0.0005618422874249518,
+          "peak_margin": 0.6423000693321228,
+          "support": 22,
+          "peak_xy": [
+            468,
+            644
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.7565138936042786,
+          "heatmap_median": 0.000559093663468957,
+          "peak_margin": 0.7559548020362854,
+          "support": 32,
+          "peak_xy": [
+            500,
+            1204
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.6711781620979309,
+          "heatmap_median": 8.309088298119605e-05,
+          "peak_margin": 0.671095073223114,
+          "support": 41,
+          "peak_xy": [
+            468,
+            660
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00676.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.726360559463501,
+          "heatmap_median": 2.1290150471031666e-05,
+          "peak_margin": 0.7263392806053162,
+          "support": 25,
+          "peak_xy": [
+            932,
+            1092
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.9104419350624084,
+          "heatmap_median": 9.839170161285438e-06,
+          "peak_margin": 0.9104321002960205,
+          "support": 38,
+          "peak_xy": [
+            932,
+            1076
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.7473310828208923,
+          "heatmap_median": 4.426862687978428e-06,
+          "peak_margin": 0.747326672077179,
+          "support": 12,
+          "peak_xy": [
+            996,
+            1084
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00761.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.5455174446105957,
+          "heatmap_median": 4.547360731521621e-06,
+          "peak_margin": 0.5455129146575928,
+          "support": 13,
+          "peak_xy": [
+            820,
+            852
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.633411169052124,
+          "heatmap_median": 3.0920139124646084e-06,
+          "peak_margin": 0.6334080696105957,
+          "support": 35,
+          "peak_xy": [
+            820,
+            1108
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.5332678556442261,
+          "heatmap_median": 1.571142547618365e-06,
+          "peak_margin": 0.5332663059234619,
+          "support": 20,
+          "peak_xy": [
+            628,
+            852
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00458.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.8946393132209778,
+          "heatmap_median": 2.2729062038706616e-05,
+          "peak_margin": 0.8946166038513184,
+          "support": 54,
+          "peak_xy": [
+            884,
+            1076
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.9764642119407654,
+          "heatmap_median": 1.7922748156706803e-05,
+          "peak_margin": 0.976446270942688,
+          "support": 19,
+          "peak_xy": [
+            996,
+            1060
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.9319456815719604,
+          "heatmap_median": 8.48677518661134e-06,
+          "peak_margin": 0.9319372177124023,
+          "support": 17,
+          "peak_xy": [
+            996,
+            1060
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00722.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.899898886680603,
+          "heatmap_median": 5.153655365575105e-05,
+          "peak_margin": 0.8998473286628723,
+          "support": 16,
+          "peak_xy": [
+            20,
+            1068
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.9885684251785278,
+          "heatmap_median": 9.611000859877095e-05,
+          "peak_margin": 0.9884723424911499,
+          "support": 22,
+          "peak_xy": [
+            20,
+            1060
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.9222504496574402,
+          "heatmap_median": 1.8841637938749045e-05,
+          "peak_margin": 0.9222316145896912,
+          "support": 19,
+          "peak_xy": [
+            20,
+            1060
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00454.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.5212286114692688,
+          "heatmap_median": 0.004411779344081879,
+          "peak_margin": 0.5168168544769287,
+          "support": 17,
+          "peak_xy": [
+            484,
+            724
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5935367941856384,
+          "heatmap_median": 0.00165556778665632,
+          "peak_margin": 0.5918812155723572,
+          "support": 17,
+          "peak_xy": [
+            212,
+            1204
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.563607394695282,
+          "heatmap_median": 0.001660226145759225,
+          "peak_margin": 0.5619471669197083,
+          "support": 35,
+          "peak_xy": [
+            484,
+            724
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00536.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.49441149830818176,
+          "heatmap_median": 0.00012713584874290973,
+          "peak_margin": 0.49428436160087585,
+          "support": 17,
+          "peak_xy": [
+            660,
+            1588
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5954383611679077,
+          "heatmap_median": 0.00026108662132173777,
+          "peak_margin": 0.5951772928237915,
+          "support": 36,
+          "peak_xy": [
+            628,
+            1588
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.34420058131217957,
+          "heatmap_median": 5.545348540181294e-05,
+          "peak_margin": 0.34414511919021606,
+          "support": 14,
+          "peak_xy": [
+            612,
+            1620
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00232.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.7657500505447388,
+          "heatmap_median": 0.0003384093870408833,
+          "peak_margin": 0.7654116153717041,
+          "support": 31,
+          "peak_xy": [
+            500,
+            1404
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.7780091762542725,
+          "heatmap_median": 0.0002659016754478216,
+          "peak_margin": 0.7777432799339294,
+          "support": 46,
+          "peak_xy": [
+            500,
+            1404
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.7296890616416931,
+          "heatmap_median": 4.0645165427122265e-05,
+          "peak_margin": 0.7296484112739563,
+          "support": 38,
+          "peak_xy": [
+            500,
+            1404
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00634.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.821660041809082,
+          "heatmap_median": 0.0004418016178533435,
+          "peak_margin": 0.8212182521820068,
+          "support": 45,
+          "peak_xy": [
+            340,
+            1076
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.8261674046516418,
+          "heatmap_median": 0.0005749071715399623,
+          "peak_margin": 0.8255925178527832,
+          "support": 53,
+          "peak_xy": [
+            340,
+            1076
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.8100609183311462,
+          "heatmap_median": 7.110675505828112e-05,
+          "peak_margin": 0.8099898099899292,
+          "support": 56,
+          "peak_xy": [
+            340,
+            1076
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00476.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.7513805627822876,
+          "heatmap_median": 0.0013847006484866142,
+          "peak_margin": 0.7499958872795105,
+          "support": 31,
+          "peak_xy": [
+            452,
+            1076
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.7180938720703125,
+          "heatmap_median": 0.0014423525426536798,
+          "peak_margin": 0.7166514992713928,
+          "support": 48,
+          "peak_xy": [
+            452,
+            1076
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.7337947487831116,
+          "heatmap_median": 0.0002423365949653089,
+          "peak_margin": 0.7335523962974548,
+          "support": 50,
+          "peak_xy": [
+            452,
+            1076
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00004.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.7169781923294067,
+          "heatmap_median": 0.0006420165882445872,
+          "peak_margin": 0.716336190700531,
+          "support": 21,
+          "peak_xy": [
+            532,
+            1236
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5452964901924133,
+          "heatmap_median": 0.0005231722607277334,
+          "peak_margin": 0.5447733402252197,
+          "support": 28,
+          "peak_xy": [
+            516,
+            1236
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.6024520397186279,
+          "heatmap_median": 4.1020211938302964e-05,
+          "peak_margin": 0.6024110317230225,
+          "support": 28,
+          "peak_xy": [
+            516,
+            1252
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00780.bmp",
+      "present": false,
+      "objects": [
+        "rov"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.8947481513023376,
+          "heatmap_median": 0.0003275262424722314,
+          "peak_margin": 0.8944206237792969,
+          "support": 58,
+          "peak_xy": [
+            596,
+            1652
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.9478803277015686,
+          "heatmap_median": 0.0001343403127975762,
+          "peak_margin": 0.9477459788322449,
+          "support": 81,
+          "peak_xy": [
+            612,
+            1620
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.7612334489822388,
+          "heatmap_median": 1.242432335857302e-05,
+          "peak_margin": 0.7612210512161255,
+          "support": 51,
+          "peak_xy": [
+            596,
+            1660
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00462.bmp",
+      "present": false,
+      "objects": [
+        "plane"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.7262119650840759,
+          "heatmap_median": 0.019518911838531494,
+          "peak_margin": 0.7066930532455444,
+          "support": 28,
+          "peak_xy": [
+            468,
+            564
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.7241200804710388,
+          "heatmap_median": 0.022692453116178513,
+          "peak_margin": 0.7014276385307312,
+          "support": 45,
+          "peak_xy": [
+            468,
+            564
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.42567017674446106,
+          "heatmap_median": 0.006304178386926651,
+          "peak_margin": 0.4193660020828247,
+          "support": 16,
+          "peak_xy": [
+            484,
+            564
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00578.bmp",
+      "present": false,
+      "objects": [
+        "plane"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.6613401770591736,
+          "heatmap_median": 0.001208748435601592,
+          "peak_margin": 0.6601314544677734,
+          "support": 32,
+          "peak_xy": [
+            556,
+            1108
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.6380710601806641,
+          "heatmap_median": 0.0016923428047448397,
+          "peak_margin": 0.6363787055015564,
+          "support": 40,
+          "peak_xy": [
+            548,
+            1140
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.622665286064148,
+          "heatmap_median": 0.0010733932722359896,
+          "peak_margin": 0.6215918660163879,
+          "support": 38,
+          "peak_xy": [
+            532,
+            1156
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00637.bmp",
+      "present": false,
+      "objects": [
+        "plane"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.6038347482681274,
+          "heatmap_median": 0.0004733466194011271,
+          "peak_margin": 0.6033614277839661,
+          "support": 17,
+          "peak_xy": [
+            516,
+            1108
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5228185653686523,
+          "heatmap_median": 0.0005425979616120458,
+          "peak_margin": 0.522275984287262,
+          "support": 25,
+          "peak_xy": [
+            532,
+            1140
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.4776003360748291,
+          "heatmap_median": 0.00038650305941700935,
+          "peak_margin": 0.4772138297557831,
+          "support": 24,
+          "peak_xy": [
+            532,
+            1164
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00784.bmp",
+      "present": false,
+      "objects": [
+        "plane"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.7470720410346985,
+          "heatmap_median": 0.03171740472316742,
+          "peak_margin": 0.7153546214103699,
+          "support": 31,
+          "peak_xy": [
+            276,
+            1444
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.7153880000114441,
+          "heatmap_median": 0.044285476207733154,
+          "peak_margin": 0.6711025238037109,
+          "support": 41,
+          "peak_xy": [
+            260,
+            1460
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.6214462518692017,
+          "heatmap_median": 0.012994152493774891,
+          "peak_margin": 0.6084520816802979,
+          "support": 33,
+          "peak_xy": [
+            276,
+            1436
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00152.bmp",
+      "present": false,
+      "objects": [
+        "plane"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.7561686635017395,
+          "heatmap_median": 0.008384392596781254,
+          "peak_margin": 0.7477842569351196,
+          "support": 26,
+          "peak_xy": [
+            324,
+            1428
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.7539127469062805,
+          "heatmap_median": 0.00881042331457138,
+          "peak_margin": 0.7451023459434509,
+          "support": 39,
+          "peak_xy": [
+            324,
+            1428
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.6774818897247314,
+          "heatmap_median": 0.0037316966336220503,
+          "peak_margin": 0.6737502217292786,
+          "support": 37,
+          "peak_xy": [
+            324,
+            1428
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00228.bmp",
+      "present": false,
+      "objects": [
+        "plane"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.47079455852508545,
+          "heatmap_median": 0.00405691284686327,
+          "peak_margin": 0.46673765778541565,
+          "support": 13,
+          "peak_xy": [
+            620,
+            1364
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5168547034263611,
+          "heatmap_median": 0.0064546894282102585,
+          "peak_margin": 0.5103999972343445,
+          "support": 30,
+          "peak_xy": [
+            388,
+            1268
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.05226413160562515,
+          "heatmap_median": 0.000690390937961638,
+          "peak_margin": 0.0515737421810627,
+          "support": 0,
+          "peak_xy": [
+            516,
+            1316
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00112.bmp",
+      "present": false,
+      "objects": [
+        "plane"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.22628451883792877,
+          "heatmap_median": 0.00044262874871492386,
+          "peak_margin": 0.22584189474582672,
+          "support": 0,
+          "peak_xy": [
+            148,
+            772
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.3251020312309265,
+          "heatmap_median": 0.0005022110417485237,
+          "peak_margin": 0.32459983229637146,
+          "support": 9,
+          "peak_xy": [
+            148,
+            772
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.1306529939174652,
+          "heatmap_median": 8.079934195848182e-05,
+          "peak_margin": 0.13057219982147217,
+          "support": 0,
+          "peak_xy": [
+            132,
+            780
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00244.bmp",
+      "present": false,
+      "objects": [
+        "cube"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.5201467275619507,
+          "heatmap_median": 0.0011057441588491201,
+          "peak_margin": 0.5190410017967224,
+          "support": 14,
+          "peak_xy": [
+            820,
+            1564
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.6456295847892761,
+          "heatmap_median": 0.0021579107269644737,
+          "peak_margin": 0.6434716582298279,
+          "support": 35,
+          "peak_xy": [
+            820,
+            1572
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.5030240416526794,
+          "heatmap_median": 0.00023229449288919568,
+          "peak_margin": 0.5027917623519897,
+          "support": 25,
+          "peak_xy": [
+            820,
+            1572
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00717.bmp",
+      "present": false,
+      "objects": [
+        "plane"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.5935500860214233,
+          "heatmap_median": 0.0077978684566915035,
+          "peak_margin": 0.5857521891593933,
+          "support": 19,
+          "peak_xy": [
+            548,
+            724
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.5174311399459839,
+          "heatmap_median": 0.011657925322651863,
+          "peak_margin": 0.5057731866836548,
+          "support": 19,
+          "peak_xy": [
+            468,
+            412
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.13672801852226257,
+          "heatmap_median": 0.001110489247366786,
+          "peak_margin": 0.13561752438545227,
+          "support": 3,
+          "peak_xy": [
+            484,
+            388
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00302.bmp",
+      "present": false,
+      "objects": [
+        "plane"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.41341686248779297,
+          "heatmap_median": 0.0033343899995088577,
+          "peak_margin": 0.41008245944976807,
+          "support": 9,
+          "peak_xy": [
+            548,
+            740
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "7": {
+          "heatmap_peak": 0.38351425528526306,
+          "heatmap_median": 0.00535519327968359,
+          "peak_margin": 0.3781590759754181,
+          "support": 17,
+          "peak_xy": [
+            452,
+            1460
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        },
+        "2026": {
+          "heatmap_peak": 0.06683017313480377,
+          "heatmap_median": 0.0004442977951839566,
+          "peak_margin": 0.06638587266206741,
+          "support": 0,
+          "peak_xy": [
+            660,
+            828
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": null
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00655.bmp",
+      "present": true,
+      "objects": [
+        "human body",
+        "ball"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.6562418937683105,
+          "heatmap_median": 0.0001966663694474846,
+          "peak_margin": 0.6560451984405518,
+          "support": 24,
+          "peak_xy": [
+            756,
+            1108
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": true
+        },
+        "7": {
+          "heatmap_peak": 0.6055395007133484,
+          "heatmap_median": 0.00017197366105392575,
+          "peak_margin": 0.6053675413131714,
+          "support": 25,
+          "peak_xy": [
+            756,
+            1108
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": true
+        },
+        "2026": {
+          "heatmap_peak": 0.5895692706108093,
+          "heatmap_median": 1.5587909729219973e-05,
+          "peak_margin": 0.5895536541938782,
+          "support": 27,
+          "peak_xy": [
+            756,
+            1108
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": true
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00005.bmp",
+      "present": true,
+      "objects": [
+        "ball",
+        "human body"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.5289909243583679,
+          "heatmap_median": 0.00010117446072399616,
+          "peak_margin": 0.5288897752761841,
+          "support": 18,
+          "peak_xy": [
+            420,
+            924
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": true
+        },
+        "7": {
+          "heatmap_peak": 0.44859930872917175,
+          "heatmap_median": 9.869977657217532e-05,
+          "peak_margin": 0.4485006034374237,
+          "support": 16,
+          "peak_xy": [
+            404,
+            924
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": true
+        },
+        "2026": {
+          "heatmap_peak": 0.47636449337005615,
+          "heatmap_median": 8.028633601497859e-06,
+          "peak_margin": 0.47635647654533386,
+          "support": 17,
+          "peak_xy": [
+            372,
+            1092
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": false
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_1/images/00695.bmp",
+      "present": true,
+      "objects": [
+        "human body",
+        "ball",
+        "circle cage"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.550294041633606,
+          "heatmap_median": 0.0004932418232783675,
+          "peak_margin": 0.5498008131980896,
+          "support": 15,
+          "peak_xy": [
+            516,
+            924
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": false
+        },
+        "7": {
+          "heatmap_peak": 0.5385913252830505,
+          "heatmap_median": 0.000666696229018271,
+          "peak_margin": 0.5379246473312378,
+          "support": 20,
+          "peak_xy": [
+            524,
+            924
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": false
+        },
+        "2026": {
+          "heatmap_peak": 0.6450642347335815,
+          "heatmap_median": 8.423384861089289e-05,
+          "peak_margin": 0.6449800133705139,
+          "support": 36,
+          "peak_xy": [
+            532,
+            932
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": false
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00437.bmp",
+      "present": true,
+      "objects": [
+        "human body"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.712734580039978,
+          "heatmap_median": 0.00012883171439170837,
+          "peak_margin": 0.7126057744026184,
+          "support": 25,
+          "peak_xy": [
+            468,
+            468
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": true
+        },
+        "7": {
+          "heatmap_peak": 0.6877971887588501,
+          "heatmap_median": 0.0001499689242336899,
+          "peak_margin": 0.6876472234725952,
+          "support": 45,
+          "peak_xy": [
+            460,
+            468
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": true
+        },
+        "2026": {
+          "heatmap_peak": 0.5743563175201416,
+          "heatmap_median": 1.223271647177171e-05,
+          "peak_margin": 0.5743440985679626,
+          "support": 24,
+          "peak_xy": [
+            460,
+            484
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": true
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00539.bmp",
+      "present": true,
+      "objects": [
+        "human body"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.6506639122962952,
+          "heatmap_median": 1.3666131053469144e-05,
+          "peak_margin": 0.6506502628326416,
+          "support": 22,
+          "peak_xy": [
+            420,
+            444
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": true,
+          "peak_inside": true
+        },
+        "7": {
+          "heatmap_peak": 0.6855486035346985,
+          "heatmap_median": 1.2513475667219609e-05,
+          "peak_margin": 0.6855360865592957,
+          "support": 41,
+          "peak_xy": [
+            404,
+            436
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": true
+        },
+        "2026": {
+          "heatmap_peak": 0.620019257068634,
+          "heatmap_median": 2.132019290002063e-06,
+          "peak_margin": 0.6200171113014221,
+          "support": 36,
+          "peak_xy": [
+            404,
+            444
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": true
+        }
+      }
+    },
+    {
+      "image": "UATD_Test_2/images/00269.bmp",
+      "present": true,
+      "objects": [
+        "ball",
+        "human body"
+      ],
+      "per_seed": {
+        "42": {
+          "heatmap_peak": 0.5282953381538391,
+          "heatmap_median": 0.00010584056144580245,
+          "peak_margin": 0.528189480304718,
+          "support": 15,
+          "peak_xy": [
+            532,
+            428
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": false
+        },
+        "7": {
+          "heatmap_peak": 0.6373496651649475,
+          "heatmap_median": 7.869857654441148e-05,
+          "peak_margin": 0.637270987033844,
+          "support": 45,
+          "peak_xy": [
+            516,
+            404
+          ],
+          "alarm_peak": true,
+          "alarm_rule09": true,
+          "peak_inside": false
+        },
+        "2026": {
+          "heatmap_peak": 0.41129839420318604,
+          "heatmap_median": 9.214719284500461e-06,
+          "peak_margin": 0.41128918528556824,
+          "support": 16,
+          "peak_xy": [
+            436,
+            1180
+          ],
+          "alarm_peak": false,
+          "alarm_rule09": false,
+          "peak_inside": false
+        }
+      }
+    }
+  ],
+  "runtime_s": 1265.4
+}
