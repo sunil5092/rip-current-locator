@@ -1,0 +1,3483 @@
+{
+  "stage": "1.2 scan-level hard-negative mining + fine-tune pilot (seed 7, worst seed)",
+  "method": "Mine top scan-pipeline false windows on train scans only (120 absent + all human, IoU>=0.2 vs human excluded, NMS IoU>0.5, <=4/scan, prob>=0.10, cap 800); fine-tune Stage 0.6 seed-7 model lr3e-4 x12 epochs with replay (all train base positives + equal sampled base negatives), early stop val AP; paired eval vs baseline on identical crops, FAR<=2% val threshold per model, same 100 absent test scans as Stage 0.8 seed 7 + all 30 test human scans.",
+  "limits": "Single-seed pilot (worst seed chosen deliberately); fine-tune not full retrain; replay has no positive sliding windows; lake clutter, not surf/bubbles; near-duplicate frames may correlate scans.",
+  "gate": "adopt iff absent alarm -10pp or more AND peak-inside drop <=10pp",
+  "gate_passed": true,
+  "seed": 7,
+  "mining": {
+    "n_scans": 209,
+    "n_absent_scans": 120,
+    "n_human_scans": 89,
+    "n_mined": 800,
+    "from_absent": 444,
+    "prob_median": 0.96,
+    "prob_p90": 0.995,
+    "prob_max": null,
+    "note": "median/p90 rounded from run log; full run terminated during eval after model save, eval resumed via STAGE12_EVAL_ONLY=1"
+  },
+  "finetune": {
+    "n": 1778,
+    "positives": 178,
+    "best_epoch": 5,
+    "best_val_ap": 0.7385
+  },
+  "summary": {
+    "baseline_stage06": {
+      "threshold_far_le_2pct": 0.5512691736221313,
+      "crop_test": {
+        "threshold": 0.5512691736221313,
+        "precision": 0.7719298245614035,
+        "recall": 0.7333333333333333,
+        "f1": 0.7521367521367521,
+        "false_alarm_rate": 0.017173051519154558,
+        "tp": 44,
+        "fp": 13,
+        "fn": 16,
+        "tn": 744,
+        "roc_auc": 0.9682738881549978,
+        "ap": 0.8070658199023202
+      },
+      "absent_n": 100,
+      "absent_alarm_rate": 0.48,
+      "absent_alarm_k": 48,
+      "false_pins_per_scan": 14.03,
+      "frac_any_false_pin": 0.98,
+      "human_n": 30,
+      "peak_inside_rate": 0.7666666666666667,
+      "peak_inside_k": 23,
+      "median_peak_dist_px": 17.334449865329116,
+      "present_alarm_and_inside_rate": 0.7666666666666667,
+      "present_alarm_rate": 0.8333333333333334,
+      "heatmap_peak_median_absent": 0.5221705734729767,
+      "heatmap_peak_median_present": 0.6853047609329224,
+      "heatmap_peak_auc_present_vs_absent": 0.6433333333333333
+    },
+    "finetuned_stage12": {
+      "threshold_far_le_2pct": 0.7698789238929749,
+      "crop_test": {
+        "threshold": 0.7698789238929749,
+        "precision": 0.7818181818181819,
+        "recall": 0.7166666666666667,
+        "f1": 0.7478260869565218,
+        "false_alarm_rate": 0.015852047556142668,
+        "tp": 43,
+        "fp": 12,
+        "fn": 17,
+        "tn": 745,
+        "roc_auc": 0.9722369000440334,
+        "ap": 0.8074468098410693
+      },
+      "absent_n": 100,
+      "absent_alarm_rate": 0.0,
+      "absent_alarm_k": 0,
+      "false_pins_per_scan": 0.52,
+      "frac_any_false_pin": 0.35,
+      "human_n": 30,
+      "peak_inside_rate": 0.8333333333333334,
+      "peak_inside_k": 25,
+      "median_peak_dist_px": 11.35075907519834,
+      "present_alarm_and_inside_rate": 0.0,
+      "present_alarm_rate": 0.0,
+      "heatmap_peak_median_absent": 0.3041761815547943,
+      "heatmap_peak_median_present": 0.3587796837091446,
+      "heatmap_peak_auc_present_vs_absent": 0.6046666666666667
+    }
+  },
+  "delta_finetuned_minus_baseline": {
+    "absent_alarm_pp": -48.0,
+    "false_pins_per_scan": -13.51,
+    "peak_inside_pp": 6.67,
+    "crop_f1": -0.0043,
+    "crop_recall": -0.0167
+  },
+  "per_scan": {
+    "baseline_stage06": [
+      {
+        "image": "UATD_Test_1/images/00394.bmp",
+        "present": false,
+        "heatmap_peak": 0.37298688292503357,
+        "alarm": false,
+        "false_pins": 15,
+        "peak_xy": [
+          660,
+          348
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00113.bmp",
+        "present": false,
+        "heatmap_peak": 0.5009120106697083,
+        "alarm": false,
+        "false_pins": 7,
+        "peak_xy": [
+          524,
+          948
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00699.bmp",
+        "present": false,
+        "heatmap_peak": 0.5833556056022644,
+        "alarm": true,
+        "false_pins": 11,
+        "peak_xy": [
+          20,
+          580
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00518.bmp",
+        "present": false,
+        "heatmap_peak": 0.550527036190033,
+        "alarm": false,
+        "false_pins": 17,
+        "peak_xy": [
+          660,
+          1236
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00636.bmp",
+        "present": false,
+        "heatmap_peak": 0.4722941517829895,
+        "alarm": false,
+        "false_pins": 8,
+        "peak_xy": [
+          548,
+          1012
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00424.bmp",
+        "present": false,
+        "heatmap_peak": 0.41886666417121887,
+        "alarm": false,
+        "false_pins": 10,
+        "peak_xy": [
+          660,
+          484
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00355.bmp",
+        "present": false,
+        "heatmap_peak": 0.42582404613494873,
+        "alarm": false,
+        "false_pins": 3,
+        "peak_xy": [
+          244,
+          228
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00074.bmp",
+        "present": false,
+        "heatmap_peak": 0.33061569929122925,
+        "alarm": false,
+        "false_pins": 6,
+        "peak_xy": [
+          196,
+          228
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00043.bmp",
+        "present": false,
+        "heatmap_peak": 0.3622319996356964,
+        "alarm": false,
+        "false_pins": 4,
+        "peak_xy": [
+          292,
+          740
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00249.bmp",
+        "present": false,
+        "heatmap_peak": 0.34567853808403015,
+        "alarm": false,
+        "false_pins": 9,
+        "peak_xy": [
+          292,
+          724
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00497.bmp",
+        "present": false,
+        "heatmap_peak": 0.33156058192253113,
+        "alarm": false,
+        "false_pins": 16,
+        "peak_xy": [
+          276,
+          1276
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00340.bmp",
+        "present": false,
+        "heatmap_peak": 0.6004029512405396,
+        "alarm": true,
+        "false_pins": 10,
+        "peak_xy": [
+          324,
+          852
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00097.bmp",
+        "present": false,
+        "heatmap_peak": 0.3745117485523224,
+        "alarm": false,
+        "false_pins": 6,
+        "peak_xy": [
+          484,
+          788
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00124.bmp",
+        "present": false,
+        "heatmap_peak": 0.6016477942466736,
+        "alarm": true,
+        "false_pins": 12,
+        "peak_xy": [
+          500,
+          1468
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00302.bmp",
+        "present": false,
+        "heatmap_peak": 0.5648654699325562,
+        "alarm": true,
+        "false_pins": 11,
+        "peak_xy": [
+          724,
+          676
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00358.bmp",
+        "present": false,
+        "heatmap_peak": 0.4715977907180786,
+        "alarm": false,
+        "false_pins": 13,
+        "peak_xy": [
+          740,
+          692
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00437.bmp",
+        "present": false,
+        "heatmap_peak": 0.45846429467201233,
+        "alarm": false,
+        "false_pins": 8,
+        "peak_xy": [
+          724,
+          692
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00725.bmp",
+        "present": false,
+        "heatmap_peak": 0.5565395951271057,
+        "alarm": true,
+        "false_pins": 11,
+        "peak_xy": [
+          724,
+          692
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00081.bmp",
+        "present": false,
+        "heatmap_peak": 0.4696548879146576,
+        "alarm": false,
+        "false_pins": 11,
+        "peak_xy": [
+          1020,
+          796
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00606.bmp",
+        "present": false,
+        "heatmap_peak": 0.3169553279876709,
+        "alarm": false,
+        "false_pins": 9,
+        "peak_xy": [
+          244,
+          316
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00018.bmp",
+        "present": false,
+        "heatmap_peak": 0.48570287227630615,
+        "alarm": false,
+        "false_pins": 11,
+        "peak_xy": [
+          724,
+          692
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00575.bmp",
+        "present": false,
+        "heatmap_peak": 0.4936058819293976,
+        "alarm": false,
+        "false_pins": 11,
+        "peak_xy": [
+          724,
+          692
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00231.bmp",
+        "present": false,
+        "heatmap_peak": 0.3286619484424591,
+        "alarm": false,
+        "false_pins": 8,
+        "peak_xy": [
+          388,
+          1204
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00641.bmp",
+        "present": false,
+        "heatmap_peak": 0.653626024723053,
+        "alarm": true,
+        "false_pins": 10,
+        "peak_xy": [
+          780,
+          836
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00131.bmp",
+        "present": false,
+        "heatmap_peak": 0.5680205821990967,
+        "alarm": true,
+        "false_pins": 15,
+        "peak_xy": [
+          524,
+          804
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00460.bmp",
+        "present": false,
+        "heatmap_peak": 0.5713317394256592,
+        "alarm": true,
+        "false_pins": 11,
+        "peak_xy": [
+          916,
+          1116
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00721.bmp",
+        "present": false,
+        "heatmap_peak": 0.7044949531555176,
+        "alarm": true,
+        "false_pins": 17,
+        "peak_xy": [
+          356,
+          948
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00484.bmp",
+        "present": false,
+        "heatmap_peak": 0.7806355953216553,
+        "alarm": true,
+        "false_pins": 17,
+        "peak_xy": [
+          484,
+          788
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00446.bmp",
+        "present": false,
+        "heatmap_peak": 0.7220072150230408,
+        "alarm": true,
+        "false_pins": 7,
+        "peak_xy": [
+          180,
+          1204
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00567.bmp",
+        "present": false,
+        "heatmap_peak": 0.9953387379646301,
+        "alarm": true,
+        "false_pins": 18,
+        "peak_xy": [
+          1012,
+          1244
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00023.bmp",
+        "present": false,
+        "heatmap_peak": 0.6252384185791016,
+        "alarm": true,
+        "false_pins": 7,
+        "peak_xy": [
+          756,
+          548
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00751.bmp",
+        "present": false,
+        "heatmap_peak": 0.5008090138435364,
+        "alarm": false,
+        "false_pins": 11,
+        "peak_xy": [
+          596,
+          532
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00630.bmp",
+        "present": false,
+        "heatmap_peak": 0.9844501614570618,
+        "alarm": true,
+        "false_pins": 11,
+        "peak_xy": [
+          1012,
+          1204
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00154.bmp",
+        "present": false,
+        "heatmap_peak": 0.42387545108795166,
+        "alarm": false,
+        "false_pins": 4,
+        "peak_xy": [
+          596,
+          452
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00459.bmp",
+        "present": false,
+        "heatmap_peak": 0.9362799525260925,
+        "alarm": true,
+        "false_pins": 29,
+        "peak_xy": [
+          852,
+          1012
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00216.bmp",
+        "present": false,
+        "heatmap_peak": 0.8847827315330505,
+        "alarm": true,
+        "false_pins": 48,
+        "peak_xy": [
+          724,
+          396
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00311.bmp",
+        "present": false,
+        "heatmap_peak": 0.8058969378471375,
+        "alarm": true,
+        "false_pins": 46,
+        "peak_xy": [
+          588,
+          1500
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00734.bmp",
+        "present": false,
+        "heatmap_peak": 0.6924711465835571,
+        "alarm": true,
+        "false_pins": 23,
+        "peak_xy": [
+          148,
+          500
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00797.bmp",
+        "present": false,
+        "heatmap_peak": 0.776329755783081,
+        "alarm": true,
+        "false_pins": 6,
+        "peak_xy": [
+          588,
+          1140
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00613.bmp",
+        "present": false,
+        "heatmap_peak": 0.8607087135314941,
+        "alarm": true,
+        "false_pins": 27,
+        "peak_xy": [
+          20,
+          628
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00352.bmp",
+        "present": false,
+        "heatmap_peak": 0.8038548231124878,
+        "alarm": true,
+        "false_pins": 23,
+        "peak_xy": [
+          4,
+          660
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00515.bmp",
+        "present": false,
+        "heatmap_peak": 0.631213366985321,
+        "alarm": true,
+        "false_pins": 23,
+        "peak_xy": [
+          228,
+          780
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00404.bmp",
+        "present": false,
+        "heatmap_peak": 0.7435662150382996,
+        "alarm": true,
+        "false_pins": 16,
+        "peak_xy": [
+          276,
+          1348
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00085.bmp",
+        "present": false,
+        "heatmap_peak": 0.7413483262062073,
+        "alarm": true,
+        "false_pins": 22,
+        "peak_xy": [
+          148,
+          4
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00784.bmp",
+        "present": false,
+        "heatmap_peak": 0.5039257407188416,
+        "alarm": false,
+        "false_pins": 24,
+        "peak_xy": [
+          372,
+          1172
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00224.bmp",
+        "present": false,
+        "heatmap_peak": 0.40596580505371094,
+        "alarm": false,
+        "false_pins": 3,
+        "peak_xy": [
+          244,
+          356
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00435.bmp",
+        "present": false,
+        "heatmap_peak": 0.31815776228904724,
+        "alarm": false,
+        "false_pins": 3,
+        "peak_xy": [
+          228,
+          756
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00550.bmp",
+        "present": false,
+        "heatmap_peak": 0.3965904414653778,
+        "alarm": false,
+        "false_pins": 14,
+        "peak_xy": [
+          372,
+          308
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00773.bmp",
+        "present": false,
+        "heatmap_peak": 0.6712598204612732,
+        "alarm": true,
+        "false_pins": 13,
+        "peak_xy": [
+          20,
+          1108
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00421.bmp",
+        "present": false,
+        "heatmap_peak": 0.4843721091747284,
+        "alarm": false,
+        "false_pins": 8,
+        "peak_xy": [
+          556,
+          1012
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00264.bmp",
+        "present": false,
+        "heatmap_peak": 0.4500744342803955,
+        "alarm": false,
+        "false_pins": 8,
+        "peak_xy": [
+          564,
+          988
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00079.bmp",
+        "present": false,
+        "heatmap_peak": 0.6989011764526367,
+        "alarm": true,
+        "false_pins": 7,
+        "peak_xy": [
+          308,
+          644
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00416.bmp",
+        "present": false,
+        "heatmap_peak": 0.5225382447242737,
+        "alarm": false,
+        "false_pins": 10,
+        "peak_xy": [
+          548,
+          1044
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00679.bmp",
+        "present": false,
+        "heatmap_peak": 0.6710122227668762,
+        "alarm": true,
+        "false_pins": 12,
+        "peak_xy": [
+          468,
+          668
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00354.bmp",
+        "present": false,
+        "heatmap_peak": 0.30472999811172485,
+        "alarm": false,
+        "false_pins": 10,
+        "peak_xy": [
+          356,
+          420
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00025.bmp",
+        "present": false,
+        "heatmap_peak": 0.5218029022216797,
+        "alarm": false,
+        "false_pins": 8,
+        "peak_xy": [
+          404,
+          732
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00050.bmp",
+        "present": false,
+        "heatmap_peak": 0.4716641306877136,
+        "alarm": false,
+        "false_pins": 4,
+        "peak_xy": [
+          292,
+          244
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00785.bmp",
+        "present": false,
+        "heatmap_peak": 0.38005608320236206,
+        "alarm": false,
+        "false_pins": 6,
+        "peak_xy": [
+          276,
+          724
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00329.bmp",
+        "present": false,
+        "heatmap_peak": 0.29453712701797485,
+        "alarm": false,
+        "false_pins": 6,
+        "peak_xy": [
+          260,
+          244
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00703.bmp",
+        "present": false,
+        "heatmap_peak": 0.4593386650085449,
+        "alarm": false,
+        "false_pins": 9,
+        "peak_xy": [
+          308,
+          212
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00371.bmp",
+        "present": false,
+        "heatmap_peak": 0.47745051980018616,
+        "alarm": false,
+        "false_pins": 13,
+        "peak_xy": [
+          388,
+          1124
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00278.bmp",
+        "present": false,
+        "heatmap_peak": 0.39559897780418396,
+        "alarm": false,
+        "false_pins": 15,
+        "peak_xy": [
+          340,
+          684
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00270.bmp",
+        "present": false,
+        "heatmap_peak": 0.7078016996383667,
+        "alarm": true,
+        "false_pins": 16,
+        "peak_xy": [
+          556,
+          1396
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00204.bmp",
+        "present": false,
+        "heatmap_peak": 0.3386034667491913,
+        "alarm": false,
+        "false_pins": 13,
+        "peak_xy": [
+          356,
+          516
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00712.bmp",
+        "present": false,
+        "heatmap_peak": 0.4353012144565582,
+        "alarm": false,
+        "false_pins": 8,
+        "peak_xy": [
+          340,
+          444
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00013.bmp",
+        "present": false,
+        "heatmap_peak": 0.2974826693534851,
+        "alarm": false,
+        "false_pins": 5,
+        "peak_xy": [
+          756,
+          804
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00541.bmp",
+        "present": false,
+        "heatmap_peak": 0.4016630947589874,
+        "alarm": false,
+        "false_pins": 11,
+        "peak_xy": [
+          740,
+          692
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00740.bmp",
+        "present": false,
+        "heatmap_peak": 0.34074097871780396,
+        "alarm": false,
+        "false_pins": 11,
+        "peak_xy": [
+          660,
+          404
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00642.bmp",
+        "present": false,
+        "heatmap_peak": 0.43815529346466064,
+        "alarm": false,
+        "false_pins": 13,
+        "peak_xy": [
+          724,
+          692
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00212.bmp",
+        "present": false,
+        "heatmap_peak": 0.4077657163143158,
+        "alarm": false,
+        "false_pins": 11,
+        "peak_xy": [
+          748,
+          708
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00304.bmp",
+        "present": false,
+        "heatmap_peak": 0.4465632438659668,
+        "alarm": false,
+        "false_pins": 11,
+        "peak_xy": [
+          724,
+          692
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00766.bmp",
+        "present": false,
+        "heatmap_peak": 0.4889182448387146,
+        "alarm": false,
+        "false_pins": 13,
+        "peak_xy": [
+          740,
+          692
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00018.bmp",
+        "present": false,
+        "heatmap_peak": 0.5120587348937988,
+        "alarm": false,
+        "false_pins": 14,
+        "peak_xy": [
+          724,
+          676
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00286.bmp",
+        "present": false,
+        "heatmap_peak": 0.39476433396339417,
+        "alarm": false,
+        "false_pins": 8,
+        "peak_xy": [
+          404,
+          516
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00651.bmp",
+        "present": false,
+        "heatmap_peak": 0.8489432334899902,
+        "alarm": true,
+        "false_pins": 25,
+        "peak_xy": [
+          692,
+          820
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00200.bmp",
+        "present": false,
+        "heatmap_peak": 0.7624461650848389,
+        "alarm": true,
+        "false_pins": 22,
+        "peak_xy": [
+          756,
+          860
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00099.bmp",
+        "present": false,
+        "heatmap_peak": 0.8258021473884583,
+        "alarm": true,
+        "false_pins": 17,
+        "peak_xy": [
+          804,
+          1076
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00283.bmp",
+        "present": false,
+        "heatmap_peak": 0.2567935883998871,
+        "alarm": false,
+        "false_pins": 8,
+        "peak_xy": [
+          580,
+          500
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00538.bmp",
+        "present": false,
+        "heatmap_peak": 0.7516360282897949,
+        "alarm": true,
+        "false_pins": 12,
+        "peak_xy": [
+          356,
+          1236
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00640.bmp",
+        "present": false,
+        "heatmap_peak": 0.9697362184524536,
+        "alarm": true,
+        "false_pins": 25,
+        "peak_xy": [
+          1012,
+          1204
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00132.bmp",
+        "present": false,
+        "heatmap_peak": 0.7565138936042786,
+        "alarm": true,
+        "false_pins": 23,
+        "peak_xy": [
+          500,
+          1204
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00439.bmp",
+        "present": false,
+        "heatmap_peak": 0.8246316909790039,
+        "alarm": true,
+        "false_pins": 19,
+        "peak_xy": [
+          740,
+          1092
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00326.bmp",
+        "present": false,
+        "heatmap_peak": 0.9993374347686768,
+        "alarm": true,
+        "false_pins": 11,
+        "peak_xy": [
+          1012,
+          1244
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00222.bmp",
+        "present": false,
+        "heatmap_peak": 0.9175546169281006,
+        "alarm": true,
+        "false_pins": 30,
+        "peak_xy": [
+          788,
+          1092
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00518.bmp",
+        "present": false,
+        "heatmap_peak": 0.3972204029560089,
+        "alarm": false,
+        "false_pins": 8,
+        "peak_xy": [
+          596,
+          484
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00722.bmp",
+        "present": false,
+        "heatmap_peak": 0.9885684251785278,
+        "alarm": true,
+        "false_pins": 24,
+        "peak_xy": [
+          20,
+          1060
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00517.bmp",
+        "present": false,
+        "heatmap_peak": 0.8577287197113037,
+        "alarm": true,
+        "false_pins": 24,
+        "peak_xy": [
+          580,
+          1156
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00232.bmp",
+        "present": false,
+        "heatmap_peak": 0.7780091762542725,
+        "alarm": true,
+        "false_pins": 19,
+        "peak_xy": [
+          500,
+          1404
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00614.bmp",
+        "present": false,
+        "heatmap_peak": 0.7001373767852783,
+        "alarm": true,
+        "false_pins": 21,
+        "peak_xy": [
+          1012,
+          1276
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00645.bmp",
+        "present": false,
+        "heatmap_peak": 0.9184659123420715,
+        "alarm": true,
+        "false_pins": 43,
+        "peak_xy": [
+          612,
+          1540
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00578.bmp",
+        "present": false,
+        "heatmap_peak": 0.6380710601806641,
+        "alarm": true,
+        "false_pins": 9,
+        "peak_xy": [
+          548,
+          1140
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00784.bmp",
+        "present": false,
+        "heatmap_peak": 0.7153880000114441,
+        "alarm": true,
+        "false_pins": 29,
+        "peak_xy": [
+          260,
+          1460
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00682.bmp",
+        "present": false,
+        "heatmap_peak": 0.7650526762008667,
+        "alarm": true,
+        "false_pins": 24,
+        "peak_xy": [
+          228,
+          1476
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00468.bmp",
+        "present": false,
+        "heatmap_peak": 0.7002183198928833,
+        "alarm": true,
+        "false_pins": 34,
+        "peak_xy": [
+          244,
+          1332
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00331.bmp",
+        "present": false,
+        "heatmap_peak": 0.8087019324302673,
+        "alarm": true,
+        "false_pins": 16,
+        "peak_xy": [
+          276,
+          1340
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00261.bmp",
+        "present": false,
+        "heatmap_peak": 0.40635350346565247,
+        "alarm": false,
+        "false_pins": 12,
+        "peak_xy": [
+          20,
+          508
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00257.bmp",
+        "present": false,
+        "heatmap_peak": 0.10292932391166687,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          500,
+          860
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00112.bmp",
+        "present": false,
+        "heatmap_peak": 0.3251020312309265,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          148,
+          772
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00244.bmp",
+        "present": false,
+        "heatmap_peak": 0.6456295847892761,
+        "alarm": true,
+        "false_pins": 22,
+        "peak_xy": [
+          820,
+          1572
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00443.bmp",
+        "present": false,
+        "heatmap_peak": 0.19264467060565948,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          340,
+          788
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00391.bmp",
+        "present": true,
+        "heatmap_peak": 0.6850609183311462,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          484,
+          500
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 20.615528128088304
+      },
+      {
+        "image": "UATD_Test_1/images/00278.bmp",
+        "present": true,
+        "heatmap_peak": 0.7879416346549988,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          436,
+          4
+        ],
+        "peak_inside": false,
+        "peak_dist_px": 493.63346726088173
+      },
+      {
+        "image": "UATD_Test_1/images/00477.bmp",
+        "present": true,
+        "heatmap_peak": 0.7940577268600464,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          468,
+          484
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 21.360009363293827
+      },
+      {
+        "image": "UATD_Test_1/images/00428.bmp",
+        "present": true,
+        "heatmap_peak": 0.7374712824821472,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          468,
+          468
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 9.656603957913983
+      },
+      {
+        "image": "UATD_Test_1/images/00473.bmp",
+        "present": true,
+        "heatmap_peak": 0.8093242645263672,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          484,
+          484
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 18.24828759089466
+      },
+      {
+        "image": "UATD_Test_1/images/00505.bmp",
+        "present": true,
+        "heatmap_peak": 0.7101355791091919,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          588,
+          508
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 11.10180165558726
+      },
+      {
+        "image": "UATD_Test_1/images/00682.bmp",
+        "present": true,
+        "heatmap_peak": 0.6767645478248596,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          644,
+          540
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 3.605551275463989
+      },
+      {
+        "image": "UATD_Test_1/images/00655.bmp",
+        "present": true,
+        "heatmap_peak": 0.6055395007133484,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          756,
+          1108
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 38.27858409084641
+      },
+      {
+        "image": "UATD_Test_1/images/00130.bmp",
+        "present": true,
+        "heatmap_peak": 0.7301950454711914,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          516,
+          532
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 9.219544457292887
+      },
+      {
+        "image": "UATD_Test_1/images/00469.bmp",
+        "present": true,
+        "heatmap_peak": 0.5148742198944092,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          372,
+          1092
+        ],
+        "peak_inside": false,
+        "peak_dist_px": 136.0036764208968
+      },
+      {
+        "image": "UATD_Test_1/images/00683.bmp",
+        "present": true,
+        "heatmap_peak": 0.5682013630867004,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          500,
+          612
+        ],
+        "peak_inside": false,
+        "peak_dist_px": 369.2654871498283
+      },
+      {
+        "image": "UATD_Test_1/images/00714.bmp",
+        "present": true,
+        "heatmap_peak": 0.37169766426086426,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          372,
+          1076
+        ],
+        "peak_inside": false,
+        "peak_dist_px": 133.23756977669623
+      },
+      {
+        "image": "UATD_Test_1/images/00695.bmp",
+        "present": true,
+        "heatmap_peak": 0.5385913252830505,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          524,
+          924
+        ],
+        "peak_inside": false,
+        "peak_dist_px": 167.51193987295355
+      },
+      {
+        "image": "UATD_Test_1/images/00233.bmp",
+        "present": true,
+        "heatmap_peak": 0.5235996842384338,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          500,
+          948
+        ],
+        "peak_inside": false,
+        "peak_dist_px": 196.32689576316332
+      },
+      {
+        "image": "UATD_Test_2/images/00539.bmp",
+        "present": true,
+        "heatmap_peak": 0.6855486035346985,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          404,
+          436
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 17.204650534085253
+      },
+      {
+        "image": "UATD_Test_2/images/00632.bmp",
+        "present": true,
+        "heatmap_peak": 0.7512532472610474,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          404,
+          436
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 13.0
+      },
+      {
+        "image": "UATD_Test_2/images/00399.bmp",
+        "present": true,
+        "heatmap_peak": 0.6338368058204651,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          404,
+          948
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 10.547511554864494
+      },
+      {
+        "image": "UATD_Test_2/images/00064.bmp",
+        "present": true,
+        "heatmap_peak": 0.656748354434967,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          468,
+          964
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 30.4138126514911
+      },
+      {
+        "image": "UATD_Test_2/images/00010.bmp",
+        "present": true,
+        "heatmap_peak": 0.6958214640617371,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          468,
+          988
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 11.180339887498949
+      },
+      {
+        "image": "UATD_Test_2/images/00162.bmp",
+        "present": true,
+        "heatmap_peak": 0.7824844121932983,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          500,
+          484
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 13.038404810405298
+      },
+      {
+        "image": "UATD_Test_2/images/00206.bmp",
+        "present": true,
+        "heatmap_peak": 0.7583357691764832,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          468,
+          476
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 17.46424919657298
+      },
+      {
+        "image": "UATD_Test_2/images/00669.bmp",
+        "present": true,
+        "heatmap_peak": 0.6909812092781067,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          612,
+          500
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 8.077747210701755
+      },
+      {
+        "image": "UATD_Test_2/images/00756.bmp",
+        "present": true,
+        "heatmap_peak": 0.7032166123390198,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          612,
+          516
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 15.913830462839549
+      },
+      {
+        "image": "UATD_Test_2/images/00184.bmp",
+        "present": true,
+        "heatmap_peak": 0.7320654988288879,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          588,
+          532
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 17.46424919657298
+      },
+      {
+        "image": "UATD_Test_2/images/00472.bmp",
+        "present": true,
+        "heatmap_peak": 0.5858259797096252,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          588,
+          532
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 10.295630140987
+      },
+      {
+        "image": "UATD_Test_2/images/00590.bmp",
+        "present": true,
+        "heatmap_peak": 0.6904224157333374,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          612,
+          532
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 10.63014581273465
+      },
+      {
+        "image": "UATD_Test_2/images/00693.bmp",
+        "present": true,
+        "heatmap_peak": 0.5802585482597351,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          756,
+          1084
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 1.118033988749895
+      },
+      {
+        "image": "UATD_Test_2/images/00481.bmp",
+        "present": true,
+        "heatmap_peak": 0.5599525570869446,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          740,
+          1116
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 5.0
+      },
+      {
+        "image": "UATD_Test_2/images/00448.bmp",
+        "present": true,
+        "heatmap_peak": 0.6493062376976013,
+        "alarm": true,
+        "false_pins": null,
+        "peak_xy": [
+          532,
+          540
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 55.509008277936296
+      },
+      {
+        "image": "UATD_Test_2/images/00345.bmp",
+        "present": true,
+        "heatmap_peak": 0.4978499114513397,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          484,
+          980
+        ],
+        "peak_inside": false,
+        "peak_dist_px": 161.4094173212951
+      }
+    ],
+    "finetuned_stage12": [
+      {
+        "image": "UATD_Test_1/images/00394.bmp",
+        "present": false,
+        "heatmap_peak": 0.3437822461128235,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          436,
+          1052
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00113.bmp",
+        "present": false,
+        "heatmap_peak": 0.3079029619693756,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          524,
+          948
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00699.bmp",
+        "present": false,
+        "heatmap_peak": 0.2688062787055969,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          460,
+          612
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00518.bmp",
+        "present": false,
+        "heatmap_peak": 0.13647013902664185,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          644,
+          1236
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00636.bmp",
+        "present": false,
+        "heatmap_peak": 0.33010154962539673,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          548,
+          1012
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00424.bmp",
+        "present": false,
+        "heatmap_peak": 0.3147881329059601,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          548,
+          1012
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00355.bmp",
+        "present": false,
+        "heatmap_peak": 0.18320026993751526,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          500,
+          604
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00074.bmp",
+        "present": false,
+        "heatmap_peak": 0.17441479861736298,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          372,
+          644
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00043.bmp",
+        "present": false,
+        "heatmap_peak": 0.10045113414525986,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          292,
+          740
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00249.bmp",
+        "present": false,
+        "heatmap_peak": 0.26462990045547485,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          404,
+          596
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00497.bmp",
+        "present": false,
+        "heatmap_peak": 0.1613200306892395,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          644,
+          1428
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00340.bmp",
+        "present": false,
+        "heatmap_peak": 0.34804409742355347,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          356,
+          964
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00097.bmp",
+        "present": false,
+        "heatmap_peak": 0.4149923622608185,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          484,
+          788
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00124.bmp",
+        "present": false,
+        "heatmap_peak": 0.4387766122817993,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          500,
+          1476
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00302.bmp",
+        "present": false,
+        "heatmap_peak": 0.4645167589187622,
+        "alarm": false,
+        "false_pins": 2,
+        "peak_xy": [
+          756,
+          740
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00358.bmp",
+        "present": false,
+        "heatmap_peak": 0.43947264552116394,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          788,
+          764
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00437.bmp",
+        "present": false,
+        "heatmap_peak": 0.43560346961021423,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          788,
+          772
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00725.bmp",
+        "present": false,
+        "heatmap_peak": 0.5070390701293945,
+        "alarm": false,
+        "false_pins": 2,
+        "peak_xy": [
+          756,
+          740
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00081.bmp",
+        "present": false,
+        "heatmap_peak": 0.43506819009780884,
+        "alarm": false,
+        "false_pins": 2,
+        "peak_xy": [
+          852,
+          788
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00606.bmp",
+        "present": false,
+        "heatmap_peak": 0.23027068376541138,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          868,
+          788
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00018.bmp",
+        "present": false,
+        "heatmap_peak": 0.4194771349430084,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          756,
+          724
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00575.bmp",
+        "present": false,
+        "heatmap_peak": 0.4160507023334503,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          788,
+          772
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00231.bmp",
+        "present": false,
+        "heatmap_peak": 0.2172139436006546,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          388,
+          1188
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00641.bmp",
+        "present": false,
+        "heatmap_peak": 0.34358397126197815,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          436,
+          676
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00131.bmp",
+        "present": false,
+        "heatmap_peak": 0.4314320981502533,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          516,
+          804
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00460.bmp",
+        "present": false,
+        "heatmap_peak": 0.2962566614151001,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          468,
+          1060
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00721.bmp",
+        "present": false,
+        "heatmap_peak": 0.41274288296699524,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          356,
+          956
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00484.bmp",
+        "present": false,
+        "heatmap_peak": 0.5028332471847534,
+        "alarm": false,
+        "false_pins": 2,
+        "peak_xy": [
+          468,
+          836
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00446.bmp",
+        "present": false,
+        "heatmap_peak": 0.19549034535884857,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          868,
+          820
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00567.bmp",
+        "present": false,
+        "heatmap_peak": 0.20707054436206818,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          308,
+          532
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00023.bmp",
+        "present": false,
+        "heatmap_peak": 0.2668863534927368,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          756,
+          540
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00751.bmp",
+        "present": false,
+        "heatmap_peak": 0.2807810604572296,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          620,
+          548
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00630.bmp",
+        "present": false,
+        "heatmap_peak": 0.21800392866134644,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          556,
+          700
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00154.bmp",
+        "present": false,
+        "heatmap_peak": 0.18445739150047302,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          652,
+          516
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00459.bmp",
+        "present": false,
+        "heatmap_peak": 0.1824263483285904,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          868,
+          1060
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00216.bmp",
+        "present": false,
+        "heatmap_peak": 0.6812082529067993,
+        "alarm": false,
+        "false_pins": 10,
+        "peak_xy": [
+          724,
+          468
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00311.bmp",
+        "present": false,
+        "heatmap_peak": 0.31400877237319946,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          756,
+          1108
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00734.bmp",
+        "present": false,
+        "heatmap_peak": 0.37702277302742004,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          564,
+          1148
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00797.bmp",
+        "present": false,
+        "heatmap_peak": 0.21275894343852997,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          596,
+          1108
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00613.bmp",
+        "present": false,
+        "heatmap_peak": 0.40668901801109314,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          276,
+          1436
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00352.bmp",
+        "present": false,
+        "heatmap_peak": 0.2265835851430893,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          260,
+          244
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00515.bmp",
+        "present": false,
+        "heatmap_peak": 0.19111062586307526,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          212,
+          892
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00404.bmp",
+        "present": false,
+        "heatmap_peak": 0.4269794821739197,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          276,
+          1348
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00085.bmp",
+        "present": false,
+        "heatmap_peak": 0.04162763059139252,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          148,
+          4
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00784.bmp",
+        "present": false,
+        "heatmap_peak": 0.006832667626440525,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          420,
+          1092
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00224.bmp",
+        "present": false,
+        "heatmap_peak": 0.028317352756857872,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          244,
+          356
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00435.bmp",
+        "present": false,
+        "heatmap_peak": 0.018440354615449905,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          212,
+          764
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00550.bmp",
+        "present": false,
+        "heatmap_peak": 0.15039558708667755,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          452,
+          1300
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00773.bmp",
+        "present": false,
+        "heatmap_peak": 0.26187559962272644,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          452,
+          1140
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00421.bmp",
+        "present": false,
+        "heatmap_peak": 0.33343762159347534,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          556,
+          1012
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00264.bmp",
+        "present": false,
+        "heatmap_peak": 0.2895303964614868,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          564,
+          1012
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00079.bmp",
+        "present": false,
+        "heatmap_peak": 0.2484254539012909,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          308,
+          644
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00416.bmp",
+        "present": false,
+        "heatmap_peak": 0.3061644434928894,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          364,
+          932
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00679.bmp",
+        "present": false,
+        "heatmap_peak": 0.3700196444988251,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          372,
+          956
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00354.bmp",
+        "present": false,
+        "heatmap_peak": 0.06768514961004257,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          996,
+          668
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00025.bmp",
+        "present": false,
+        "heatmap_peak": 0.15205474197864532,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          404,
+          740
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00050.bmp",
+        "present": false,
+        "heatmap_peak": 0.2954968214035034,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          452,
+          596
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00785.bmp",
+        "present": false,
+        "heatmap_peak": 0.251639187335968,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          420,
+          596
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00329.bmp",
+        "present": false,
+        "heatmap_peak": 0.28715789318084717,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          452,
+          596
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00703.bmp",
+        "present": false,
+        "heatmap_peak": 0.2635869085788727,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          436,
+          596
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00371.bmp",
+        "present": false,
+        "heatmap_peak": 0.30914306640625,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          388,
+          1140
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00278.bmp",
+        "present": false,
+        "heatmap_peak": 0.12213096767663956,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          404,
+          1460
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00270.bmp",
+        "present": false,
+        "heatmap_peak": 0.4637971818447113,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          556,
+          1404
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00204.bmp",
+        "present": false,
+        "heatmap_peak": 0.023641563951969147,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          372,
+          1204
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00712.bmp",
+        "present": false,
+        "heatmap_peak": 0.21226812899112701,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          244,
+          372
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00013.bmp",
+        "present": false,
+        "heatmap_peak": 0.34412920475006104,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          740,
+          804
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00541.bmp",
+        "present": false,
+        "heatmap_peak": 0.43593353033065796,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          820,
+          788
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00740.bmp",
+        "present": false,
+        "heatmap_peak": 0.36515164375305176,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          820,
+          788
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00642.bmp",
+        "present": false,
+        "heatmap_peak": 0.4238373339176178,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          820,
+          788
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00212.bmp",
+        "present": false,
+        "heatmap_peak": 0.42532461881637573,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          820,
+          788
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00304.bmp",
+        "present": false,
+        "heatmap_peak": 0.41032180190086365,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          820,
+          788
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00766.bmp",
+        "present": false,
+        "heatmap_peak": 0.4222012162208557,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          820,
+          788
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00018.bmp",
+        "present": false,
+        "heatmap_peak": 0.45153507590293884,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          756,
+          740
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00286.bmp",
+        "present": false,
+        "heatmap_peak": 0.34656238555908203,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          436,
+          884
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00651.bmp",
+        "present": false,
+        "heatmap_peak": 0.6037818789482117,
+        "alarm": false,
+        "false_pins": 2,
+        "peak_xy": [
+          708,
+          852
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00200.bmp",
+        "present": false,
+        "heatmap_peak": 0.5366464257240295,
+        "alarm": false,
+        "false_pins": 2,
+        "peak_xy": [
+          772,
+          892
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00099.bmp",
+        "present": false,
+        "heatmap_peak": 0.6024196147918701,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          852,
+          1204
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00283.bmp",
+        "present": false,
+        "heatmap_peak": 0.31209778785705566,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          84,
+          1012
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00538.bmp",
+        "present": false,
+        "heatmap_peak": 0.36167478561401367,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          404,
+          772
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00640.bmp",
+        "present": false,
+        "heatmap_peak": 0.5391603112220764,
+        "alarm": false,
+        "false_pins": 2,
+        "peak_xy": [
+          340,
+          892
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00132.bmp",
+        "present": false,
+        "heatmap_peak": 0.31930047273635864,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          468,
+          636
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00439.bmp",
+        "present": false,
+        "heatmap_peak": 0.2739886939525604,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          756,
+          852
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00326.bmp",
+        "present": false,
+        "heatmap_peak": 0.10445946455001831,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          564,
+          740
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00222.bmp",
+        "present": false,
+        "heatmap_peak": 0.1226210817694664,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          548,
+          796
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00518.bmp",
+        "present": false,
+        "heatmap_peak": 0.14259850978851318,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          596,
+          500
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00722.bmp",
+        "present": false,
+        "heatmap_peak": 0.18538954854011536,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          652,
+          308
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00517.bmp",
+        "present": false,
+        "heatmap_peak": 0.261441171169281,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          612,
+          892
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00232.bmp",
+        "present": false,
+        "heatmap_peak": 0.4375508725643158,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          500,
+          1404
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00614.bmp",
+        "present": false,
+        "heatmap_peak": 0.45835041999816895,
+        "alarm": false,
+        "false_pins": 2,
+        "peak_xy": [
+          564,
+          1564
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00645.bmp",
+        "present": false,
+        "heatmap_peak": 0.3021879196166992,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          324,
+          1444
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00578.bmp",
+        "present": false,
+        "heatmap_peak": 0.39627605676651,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          564,
+          1092
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00784.bmp",
+        "present": false,
+        "heatmap_peak": 0.1796572208404541,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          260,
+          1460
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00682.bmp",
+        "present": false,
+        "heatmap_peak": 0.363643079996109,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          228,
+          1492
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00468.bmp",
+        "present": false,
+        "heatmap_peak": 0.19304317235946655,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          228,
+          1428
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00331.bmp",
+        "present": false,
+        "heatmap_peak": 0.47717660665512085,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          276,
+          1348
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00261.bmp",
+        "present": false,
+        "heatmap_peak": 0.13102640211582184,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          308,
+          1348
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00257.bmp",
+        "present": false,
+        "heatmap_peak": 0.009894038550555706,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          500,
+          836
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00112.bmp",
+        "present": false,
+        "heatmap_peak": 0.05315161868929863,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          132,
+          788
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00244.bmp",
+        "present": false,
+        "heatmap_peak": 0.3513370156288147,
+        "alarm": false,
+        "false_pins": 1,
+        "peak_xy": [
+          772,
+          1028
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_2/images/00443.bmp",
+        "present": false,
+        "heatmap_peak": 0.0033841647673398256,
+        "alarm": false,
+        "false_pins": 0,
+        "peak_xy": [
+          324,
+          772
+        ],
+        "peak_inside": null,
+        "peak_dist_px": null
+      },
+      {
+        "image": "UATD_Test_1/images/00391.bmp",
+        "present": true,
+        "heatmap_peak": 0.37833502888679504,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          484,
+          508
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 19.0
+      },
+      {
+        "image": "UATD_Test_1/images/00278.bmp",
+        "present": true,
+        "heatmap_peak": 0.43723568320274353,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          420,
+          500
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 9.486832980505138
+      },
+      {
+        "image": "UATD_Test_1/images/00477.bmp",
+        "present": true,
+        "heatmap_peak": 0.3774876296520233,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          468,
+          508
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 6.946221994724902
+      },
+      {
+        "image": "UATD_Test_1/images/00428.bmp",
+        "present": true,
+        "heatmap_peak": 0.3605172634124756,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          468,
+          468
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 9.656603957913983
+      },
+      {
+        "image": "UATD_Test_1/images/00473.bmp",
+        "present": true,
+        "heatmap_peak": 0.40163442492485046,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          484,
+          500
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 3.605551275463989
+      },
+      {
+        "image": "UATD_Test_1/images/00505.bmp",
+        "present": true,
+        "heatmap_peak": 0.38030922412872314,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          580,
+          516
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 17.066048165876012
+      },
+      {
+        "image": "UATD_Test_1/images/00682.bmp",
+        "present": true,
+        "heatmap_peak": 0.39420339465141296,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          644,
+          548
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 5.385164807134504
+      },
+      {
+        "image": "UATD_Test_1/images/00655.bmp",
+        "present": true,
+        "heatmap_peak": 0.308782160282135,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          756,
+          1108
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 38.27858409084641
+      },
+      {
+        "image": "UATD_Test_1/images/00130.bmp",
+        "present": true,
+        "heatmap_peak": 0.41412875056266785,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          516,
+          540
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 10.816653826391969
+      },
+      {
+        "image": "UATD_Test_1/images/00469.bmp",
+        "present": true,
+        "heatmap_peak": 0.25274571776390076,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          436,
+          980
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 8.06225774829855
+      },
+      {
+        "image": "UATD_Test_1/images/00683.bmp",
+        "present": true,
+        "heatmap_peak": 0.2677122950553894,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          388,
+          1108
+        ],
+        "peak_inside": false,
+        "peak_dist_px": 144.46106741956464
+      },
+      {
+        "image": "UATD_Test_1/images/00714.bmp",
+        "present": true,
+        "heatmap_peak": 0.18177799880504608,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          468,
+          1300
+        ],
+        "peak_inside": false,
+        "peak_dist_px": 350.5313823325952
+      },
+      {
+        "image": "UATD_Test_1/images/00695.bmp",
+        "present": true,
+        "heatmap_peak": 0.24723489582538605,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          420,
+          1044
+        ],
+        "peak_inside": false,
+        "peak_dist_px": 305.057781411981
+      },
+      {
+        "image": "UATD_Test_1/images/00233.bmp",
+        "present": true,
+        "heatmap_peak": 0.34367039799690247,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          436,
+          1028
+        ],
+        "peak_inside": false,
+        "peak_dist_px": 287.4443424386711
+      },
+      {
+        "image": "UATD_Test_2/images/00539.bmp",
+        "present": true,
+        "heatmap_peak": 0.3676851689815521,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          404,
+          452
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 10.198039027185569
+      },
+      {
+        "image": "UATD_Test_2/images/00632.bmp",
+        "present": true,
+        "heatmap_peak": 0.3570421040058136,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          404,
+          452
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 6.4031242374328485
+      },
+      {
+        "image": "UATD_Test_2/images/00399.bmp",
+        "present": true,
+        "heatmap_peak": 0.3088001608848572,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          404,
+          964
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 23.30772404161333
+      },
+      {
+        "image": "UATD_Test_2/images/00064.bmp",
+        "present": true,
+        "heatmap_peak": 0.2511911690235138,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          452,
+          988
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 3.605551275463989
+      },
+      {
+        "image": "UATD_Test_2/images/00010.bmp",
+        "present": true,
+        "heatmap_peak": 0.33472996950149536,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          468,
+          1012
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 14.866068747318506
+      },
+      {
+        "image": "UATD_Test_2/images/00162.bmp",
+        "present": true,
+        "heatmap_peak": 0.4767046868801117,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          492,
+          500
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 7.615773105863909
+      },
+      {
+        "image": "UATD_Test_2/images/00206.bmp",
+        "present": true,
+        "heatmap_peak": 0.4066026210784912,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          468,
+          492
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 7.0
+      },
+      {
+        "image": "UATD_Test_2/images/00669.bmp",
+        "present": true,
+        "heatmap_peak": 0.43910741806030273,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          596,
+          508
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 13.009611831257688
+      },
+      {
+        "image": "UATD_Test_2/images/00756.bmp",
+        "present": true,
+        "heatmap_peak": 0.4050242602825165,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          612,
+          532
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 11.884864324004713
+      },
+      {
+        "image": "UATD_Test_2/images/00184.bmp",
+        "present": true,
+        "heatmap_peak": 0.32999154925346375,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          580,
+          532
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 25.317977802344327
+      },
+      {
+        "image": "UATD_Test_2/images/00472.bmp",
+        "present": true,
+        "heatmap_peak": 0.30775734782218933,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          588,
+          540
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 5.0990195135927845
+      },
+      {
+        "image": "UATD_Test_2/images/00590.bmp",
+        "present": true,
+        "heatmap_peak": 0.4645419418811798,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          612,
+          532
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 10.63014581273465
+      },
+      {
+        "image": "UATD_Test_2/images/00693.bmp",
+        "present": true,
+        "heatmap_peak": 0.2620246708393097,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          748,
+          1084
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 9.013878188659973
+      },
+      {
+        "image": "UATD_Test_2/images/00481.bmp",
+        "present": true,
+        "heatmap_peak": 0.18456701934337616,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          756,
+          1124
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 16.278820596099706
+      },
+      {
+        "image": "UATD_Test_2/images/00448.bmp",
+        "present": true,
+        "heatmap_peak": 0.39940115809440613,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          532,
+          548
+        ],
+        "peak_inside": true,
+        "peak_dist_px": 55.00227268031749
+      },
+      {
+        "image": "UATD_Test_2/images/00345.bmp",
+        "present": true,
+        "heatmap_peak": 0.32395902276039124,
+        "alarm": false,
+        "false_pins": null,
+        "peak_xy": [
+          484,
+          980
+        ],
+        "peak_inside": false,
+        "peak_dist_px": 161.4094173212951
+      }
+    ]
+  },
+  "runtime_s": 480.4,
+  "verdict": "Predeclared gate passed on absent alarm + peak-inside, but gate was inadequate: fine-tuned present-scan alarm is 0/30 at its FAR<=2% crop threshold (heatmap-peak scale shifted down), and heatmap-peak present-vs-absent AUC fell 0.643 -> 0.605. Absent-alarm 48% -> 0% is largely a threshold artifact, NOT adopted. Genuine gains: peak-inside 23/30 -> 25/30, median peak distance 17.3 -> 11.4 px, crop AUC 0.968 -> 0.972. Next: tune heatmap-peak threshold on VALIDATION scans and re-test; extend to all 3 seeds.",
+  "runtime_note": "runtime_s is the resumed eval-only run; mining+fine-tune ran before termination (see checkpoint note)"
+}
