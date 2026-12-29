@@ -26,6 +26,7 @@ CNN architecture + training explained: [`docs/CNN-EXPLAINED.md`](docs/CNN-EXPLAI
 | 1.0 | Persistence + multi-pod agreement (*simulated*) | False track 2.4–5.3%, true 87.5% if false peaks rarely coincide | Conditionally supported — measure q/rho in Stage 1 |
 | 1.1 | False-peak coincidence q proxy (3 seed models, same 98 never-trained absent scans) | **q₉₆ = 0.74** (chance 0.04); 2-of-3 agree false epoch 29.6% | **q≤0.2 assumption fails same-view** — false peaks are clutter-driven; viewpoint decorrelation unproven, better detector critical |
 | 1.2 | Scan-level hard negatives + fine-tune (seed 7 pilot) | Absent alarm 48%→0% **but present alarm 83%→0%**; peak-inside 23→25/30 | **Not adopted** — threshold artifact, peak AUC fell 0.64→0.61; tune peak thr on validation scans |
+| 1.3 | Validation-tuned heatmap-peak threshold (fair test of 1.2, seed 7) | At 10% val absent cap: test absent alarm 11% baseline vs 7% fine-tuned, but confirmed-localized **0/30 both**; peak AUC val 0.59 vs 0.49 (chance) | **Not adopted** — gate passed vacuously; heatmap peak is too weak a scan score single-scan, support/max-window separate better |
 | 1 prep | Pool/lake trial protocol | Protocol ready, trials not yet run | Next step |
 
 ## Stage 0 results (measured, held-out)
