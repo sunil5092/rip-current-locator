@@ -1,0 +1,502 @@
+{
+  "stage": "1.4 better scan-level score (composite vs single features, 3 seeds)",
+  "method": "Stage 0.6 models seeds 42/7/2026; 100 absent+~30 present val and test scans/seed; composite logistic fit on validation only; every threshold caps validation absent alarm <=10%; test once.",
+  "limits": "Lake mannequin clutter not surf/bubbles; present n~30/seed/split; validation also used in training early-stopping; near-duplicate frames may correlate. rival_margin feature was degenerate (constant 0, pixel/cell unit bug in exploratory feature); it contributed nothing to composite and its AUC 0.5 is not a finding.",
+  "gate": "composite mean test absent alarm <=10% AND mean confirmed-localized >=50%",
+  "gate_passed": false,
+  "adopted": false,
+  "best_single_by_val_auc": "support",
+  "summary": {
+    "heatmap_peak": {
+      "auc_val_mean": 0.6293333333333333,
+      "auc_test_mean": 0.6696666666666666,
+      "test_absent_alarm_mean": 0.10000000000000002,
+      "test_absent_alarm_sd": 0.019999999999999997,
+      "test_localized_mean": 0.011111111111111112,
+      "test_localized_sd": 0.019245008972987525
+    },
+    "peak_margin": {
+      "auc_val_mean": 0.6371111111111112,
+      "auc_test_mean": 0.6758888888888889,
+      "test_absent_alarm_mean": 0.10333333333333335,
+      "test_absent_alarm_sd": 0.0057735026918962545,
+      "test_localized_mean": 0.011111111111111112,
+      "test_localized_sd": 0.019245008972987525
+    },
+    "rival_margin": {
+      "auc_val_mean": 0.5,
+      "auc_test_mean": 0.5,
+      "test_absent_alarm_mean": 0.0,
+      "test_absent_alarm_sd": 0.0,
+      "test_localized_mean": 0.0,
+      "test_localized_sd": 0.0
+    },
+    "support": {
+      "auc_val_mean": 0.7162222222222222,
+      "auc_test_mean": 0.7458333333333332,
+      "test_absent_alarm_mean": 0.12333333333333334,
+      "test_absent_alarm_sd": 0.05773502691896258,
+      "test_localized_mean": 0.17777777777777778,
+      "test_localized_sd": 0.22689530951846817
+    },
+    "support_soft": {
+      "auc_val_mean": 0.6615555555555556,
+      "auc_test_mean": 0.7026666666666666,
+      "test_absent_alarm_mean": 0.11666666666666665,
+      "test_absent_alarm_sd": 0.04725815626252609,
+      "test_localized_mean": 0.13333333333333333,
+      "test_localized_sd": 0.20275875100994065
+    },
+    "max_window_prob": {
+      "auc_val_mean": 0.665888888888889,
+      "auc_test_mean": 0.7218888888888889,
+      "test_absent_alarm_mean": 0.13,
+      "test_absent_alarm_sd": 0.010000000000000009,
+      "test_localized_mean": 0.1111111111111111,
+      "test_localized_sd": 0.09622504486493763
+    },
+    "top5_mean": {
+      "auc_val_mean": 0.6868888888888889,
+      "auc_test_mean": 0.7244444444444444,
+      "test_absent_alarm_mean": 0.11333333333333334,
+      "test_absent_alarm_sd": 0.030550504633038936,
+      "test_localized_mean": 0.07777777777777778,
+      "test_localized_sd": 0.08388704928078611
+    },
+    "composite_logistic": {
+      "auc_val_mean": 0.8213333333333334,
+      "auc_test_mean": 0.8220000000000001,
+      "test_absent_alarm_mean": 0.11,
+      "test_absent_alarm_sd": 0.030000000000000006,
+      "test_localized_mean": 0.43333333333333335,
+      "test_localized_sd": 0.033333333333333326
+    }
+  },
+  "per_seed": {
+    "42": {
+      "crop_thr_far2": 0.7581819891929626,
+      "n": {
+        "val_absent": 100,
+        "val_present": 30,
+        "test_absent": 100,
+        "test_present": 30
+      },
+      "peak_inside_rate_test": 0.8333333333333334,
+      "logistic_coef": {
+        "heatmap_peak": -1.1404745500818503,
+        "peak_margin": -0.2352021275287523,
+        "rival_margin": 0.0,
+        "support": 2.2928725451897147,
+        "support_soft": -0.5068561682193506,
+        "max_window_prob": 0.593669654064707,
+        "top5_mean": 1.0902782994333469
+      },
+      "scores": {
+        "heatmap_peak": {
+          "auc_val": 0.6266666666666667,
+          "auc_test": 0.6876666666666666,
+          "thr_val_cap10": 0.7945873737335206,
+          "val": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.0,
+            "confirmed_localized_rate": 0.0
+          },
+          "test": {
+            "absent_alarm_rate": 0.08,
+            "present_alarm_rate": 0.03333333333333333,
+            "confirmed_localized_rate": 0.03333333333333333
+          }
+        },
+        "peak_margin": {
+          "auc_val": 0.6366666666666666,
+          "auc_test": 0.6936666666666667,
+          "thr_val_cap10": 0.7732388973236085,
+          "val": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.0,
+            "confirmed_localized_rate": 0.0
+          },
+          "test": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.03333333333333333,
+            "confirmed_localized_rate": 0.03333333333333333
+          }
+        },
+        "rival_margin": {
+          "auc_val": 0.5,
+          "auc_test": 0.5,
+          "thr_val_cap10": 5e-324,
+          "val": {
+            "absent_alarm_rate": 0.0,
+            "present_alarm_rate": 0.0,
+            "confirmed_localized_rate": 0.0
+          },
+          "test": {
+            "absent_alarm_rate": 0.0,
+            "present_alarm_rate": 0.0,
+            "confirmed_localized_rate": 0.0
+          }
+        },
+        "support": {
+          "auc_val": 0.7318333333333333,
+          "auc_test": 0.7515,
+          "thr_val_cap10": 32.00000000000001,
+          "val": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.1,
+            "confirmed_localized_rate": 0.1
+          },
+          "test": {
+            "absent_alarm_rate": 0.09,
+            "present_alarm_rate": 0.1,
+            "confirmed_localized_rate": 0.1
+          }
+        },
+        "support_soft": {
+          "auc_val": 0.6456666666666666,
+          "auc_test": 0.6849999999999999,
+          "thr_val_cap10": 49.30728149414063,
+          "val": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.0,
+            "confirmed_localized_rate": 0.0
+          },
+          "test": {
+            "absent_alarm_rate": 0.08,
+            "present_alarm_rate": 0.03333333333333333,
+            "confirmed_localized_rate": 0.03333333333333333
+          }
+        },
+        "max_window_prob": {
+          "auc_val": 0.6696666666666667,
+          "auc_test": 0.7166666666666667,
+          "thr_val_cap10": 0.9958701729774476,
+          "val": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.13333333333333333,
+            "confirmed_localized_rate": 0.13333333333333333
+          },
+          "test": {
+            "absent_alarm_rate": 0.12,
+            "present_alarm_rate": 0.16666666666666666,
+            "confirmed_localized_rate": 0.16666666666666666
+          }
+        },
+        "top5_mean": {
+          "auc_val": 0.694,
+          "auc_test": 0.722,
+          "thr_val_cap10": 0.9921202659606935,
+          "val": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.13333333333333333,
+            "confirmed_localized_rate": 0.13333333333333333
+          },
+          "test": {
+            "absent_alarm_rate": 0.08,
+            "present_alarm_rate": 0.06666666666666667,
+            "confirmed_localized_rate": 0.06666666666666667
+          }
+        },
+        "composite_logistic": {
+          "auc_val": 0.8360000000000001,
+          "auc_test": 0.831,
+          "thr_val_cap10": 0.6649924291560707,
+          "val": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.5,
+            "confirmed_localized_rate": 0.4666666666666667
+          },
+          "test": {
+            "absent_alarm_rate": 0.08,
+            "present_alarm_rate": 0.4666666666666667,
+            "confirmed_localized_rate": 0.4666666666666667
+          }
+        }
+      }
+    },
+    "7": {
+      "crop_thr_far2": 0.5512691736221313,
+      "n": {
+        "val_absent": 100,
+        "val_present": 30,
+        "test_absent": 100,
+        "test_present": 30
+      },
+      "peak_inside_rate_test": 0.7666666666666667,
+      "logistic_coef": {
+        "heatmap_peak": -0.7817350168928928,
+        "peak_margin": -0.0008390046781582286,
+        "rival_margin": 0.0,
+        "support": 1.988891019386238,
+        "support_soft": -0.20557816769493095,
+        "max_window_prob": 0.557126601159013,
+        "top5_mean": 0.8002958786694977
+      },
+      "scores": {
+        "heatmap_peak": {
+          "auc_val": 0.6539999999999999,
+          "auc_test": 0.6433333333333333,
+          "thr_val_cap10": 0.826167404651642,
+          "val": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.0,
+            "confirmed_localized_rate": 0.0
+          },
+          "test": {
+            "absent_alarm_rate": 0.12,
+            "present_alarm_rate": 0.0,
+            "confirmed_localized_rate": 0.0
+          }
+        },
+        "peak_margin": {
+          "auc_val": 0.6646666666666667,
+          "auc_test": 0.6543333333333333,
+          "thr_val_cap10": 0.8255925178527833,
+          "val": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.0,
+            "confirmed_localized_rate": 0.0
+          },
+          "test": {
+            "absent_alarm_rate": 0.11,
+            "present_alarm_rate": 0.0,
+            "confirmed_localized_rate": 0.0
+          }
+        },
+        "rival_margin": {
+          "auc_val": 0.5,
+          "auc_test": 0.5,
+          "thr_val_cap10": 5e-324,
+          "val": {
+            "absent_alarm_rate": 0.0,
+            "present_alarm_rate": 0.0,
+            "confirmed_localized_rate": 0.0
+          },
+          "test": {
+            "absent_alarm_rate": 0.0,
+            "present_alarm_rate": 0.0,
+            "confirmed_localized_rate": 0.0
+          }
+        },
+        "support": {
+          "auc_val": 0.7826666666666666,
+          "auc_test": 0.7605000000000001,
+          "thr_val_cap10": 38.00000000000001,
+          "val": {
+            "absent_alarm_rate": 0.09,
+            "present_alarm_rate": 0.36666666666666664,
+            "confirmed_localized_rate": 0.3
+          },
+          "test": {
+            "absent_alarm_rate": 0.19,
+            "present_alarm_rate": 0.43333333333333335,
+            "confirmed_localized_rate": 0.43333333333333335
+          }
+        },
+        "support_soft": {
+          "auc_val": 0.739,
+          "auc_test": 0.727,
+          "thr_val_cap10": 41.269908905029304,
+          "val": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.3,
+            "confirmed_localized_rate": 0.23333333333333334
+          },
+          "test": {
+            "absent_alarm_rate": 0.17,
+            "present_alarm_rate": 0.36666666666666664,
+            "confirmed_localized_rate": 0.36666666666666664
+          }
+        },
+        "max_window_prob": {
+          "auc_val": 0.6276666666666667,
+          "auc_test": 0.7006666666666667,
+          "thr_val_cap10": 0.9997043013572694,
+          "val": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.0,
+            "confirmed_localized_rate": 0.0
+          },
+          "test": {
+            "absent_alarm_rate": 0.13,
+            "present_alarm_rate": 0.0,
+            "confirmed_localized_rate": 0.0
+          }
+        },
+        "top5_mean": {
+          "auc_val": 0.6553333333333333,
+          "auc_test": 0.713,
+          "thr_val_cap10": 0.9989318847656251,
+          "val": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.0,
+            "confirmed_localized_rate": 0.0
+          },
+          "test": {
+            "absent_alarm_rate": 0.12,
+            "present_alarm_rate": 0.0,
+            "confirmed_localized_rate": 0.0
+          }
+        },
+        "composite_logistic": {
+          "auc_val": 0.815,
+          "auc_test": 0.793,
+          "thr_val_cap10": 0.7001912859442899,
+          "val": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.4666666666666667,
+            "confirmed_localized_rate": 0.4
+          },
+          "test": {
+            "absent_alarm_rate": 0.11,
+            "present_alarm_rate": 0.4,
+            "confirmed_localized_rate": 0.4
+          }
+        }
+      }
+    },
+    "2026": {
+      "crop_thr_far2": 0.5246910452842712,
+      "n": {
+        "val_absent": 100,
+        "val_present": 30,
+        "test_absent": 100,
+        "test_present": 30
+      },
+      "peak_inside_rate_test": 0.9,
+      "logistic_coef": {
+        "heatmap_peak": -0.8429487080073116,
+        "peak_margin": -0.6817197706096907,
+        "rival_margin": 0.0,
+        "support": 0.8029315786859124,
+        "support_soft": -0.26240848982000975,
+        "max_window_prob": 1.0646366062821526,
+        "top5_mean": 1.9218938140710684
+      },
+      "scores": {
+        "heatmap_peak": {
+          "auc_val": 0.6073333333333333,
+          "auc_test": 0.6779999999999999,
+          "thr_val_cap10": 0.7918952703475953,
+          "val": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.0,
+            "confirmed_localized_rate": 0.0
+          },
+          "test": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.0,
+            "confirmed_localized_rate": 0.0
+          }
+        },
+        "peak_margin": {
+          "auc_val": 0.6100000000000001,
+          "auc_test": 0.6796666666666666,
+          "thr_val_cap10": 0.7918772101402284,
+          "val": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.0,
+            "confirmed_localized_rate": 0.0
+          },
+          "test": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.0,
+            "confirmed_localized_rate": 0.0
+          }
+        },
+        "rival_margin": {
+          "auc_val": 0.5,
+          "auc_test": 0.5,
+          "thr_val_cap10": 5e-324,
+          "val": {
+            "absent_alarm_rate": 0.0,
+            "present_alarm_rate": 0.0,
+            "confirmed_localized_rate": 0.0
+          },
+          "test": {
+            "absent_alarm_rate": 0.0,
+            "present_alarm_rate": 0.0,
+            "confirmed_localized_rate": 0.0
+          }
+        },
+        "support": {
+          "auc_val": 0.6341666666666667,
+          "auc_test": 0.7255,
+          "thr_val_cap10": 48.00000000000001,
+          "val": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.03333333333333333,
+            "confirmed_localized_rate": 0.03333333333333333
+          },
+          "test": {
+            "absent_alarm_rate": 0.09,
+            "present_alarm_rate": 0.0,
+            "confirmed_localized_rate": 0.0
+          }
+        },
+        "support_soft": {
+          "auc_val": 0.6,
+          "auc_test": 0.696,
+          "thr_val_cap10": 46.0307846069336,
+          "val": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.03333333333333333,
+            "confirmed_localized_rate": 0.03333333333333333
+          },
+          "test": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.0,
+            "confirmed_localized_rate": 0.0
+          }
+        },
+        "max_window_prob": {
+          "auc_val": 0.7003333333333334,
+          "auc_test": 0.7483333333333333,
+          "thr_val_cap10": 0.9888103008270265,
+          "val": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.1,
+            "confirmed_localized_rate": 0.1
+          },
+          "test": {
+            "absent_alarm_rate": 0.14,
+            "present_alarm_rate": 0.16666666666666666,
+            "confirmed_localized_rate": 0.16666666666666666
+          }
+        },
+        "top5_mean": {
+          "auc_val": 0.7113333333333334,
+          "auc_test": 0.7383333333333333,
+          "thr_val_cap10": 0.9776466488838197,
+          "val": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.13333333333333333,
+            "confirmed_localized_rate": 0.13333333333333333
+          },
+          "test": {
+            "absent_alarm_rate": 0.14,
+            "present_alarm_rate": 0.16666666666666666,
+            "confirmed_localized_rate": 0.16666666666666666
+          }
+        },
+        "composite_logistic": {
+          "auc_val": 0.8130000000000001,
+          "auc_test": 0.842,
+          "thr_val_cap10": 0.6714599324606241,
+          "val": {
+            "absent_alarm_rate": 0.1,
+            "present_alarm_rate": 0.4666666666666667,
+            "confirmed_localized_rate": 0.4
+          },
+          "test": {
+            "absent_alarm_rate": 0.14,
+            "present_alarm_rate": 0.5,
+            "confirmed_localized_rate": 0.43333333333333335
+          }
+        }
+      }
+    }
+  },
+  "verdict": "Gate FAILED: composite test absent alarm 11.0%\u00b13.0% (goal <=10%), confirmed-localized 43.3%\u00b13.3% (goal >=50%). NOT adopted as standalone alarm. Single-scan score remains insufficient; confirmation must come from temporal persistence, viewpoint diversity and/or multimodal sensors, plus a better detector. Composite is a major improvement over heatmap peak (test AUC 0.822 vs 0.670, localized 43.3% vs 1.1% at similar absent alarm) but misses both predeclared gates narrowly, so it is a candidate input to temporal/multimodal confirmation, not an adopted standalone alarm.",
+  "runtime_s": 3.0
+}

@@ -11,7 +11,8 @@ Proposed system: 2–3 floating sonar pods deployed near the last-seen point and
 ## Stages at a glance
 
 Full table with scripts/metrics/verdicts: [`docs/STAGES.md`](docs/STAGES.md) ·
-CNN architecture + training explained: [`docs/CNN-EXPLAINED.md`](docs/CNN-EXPLAINED.md)
+CNN architecture + training explained: [`docs/CNN-EXPLAINED.md`](docs/CNN-EXPLAINED.md) ·
+Solution-first reliability roadmap (multimodal fusion hypothesis, gates, kill criteria): [`docs/SOLUTION-ROADMAP.md`](docs/SOLUTION-ROADMAP.md)
 
 | Stage | What | Headline result | Verdict |
 |---|---|---|---|
@@ -27,6 +28,7 @@ CNN architecture + training explained: [`docs/CNN-EXPLAINED.md`](docs/CNN-EXPLAI
 | 1.1 | False-peak coincidence q proxy (3 seed models, same 98 never-trained absent scans) | **q₉₆ = 0.74** (chance 0.04); 2-of-3 agree false epoch 29.6% | **q≤0.2 assumption fails same-view** — false peaks are clutter-driven; viewpoint decorrelation unproven, better detector critical |
 | 1.2 | Scan-level hard negatives + fine-tune (seed 7 pilot) | Absent alarm 48%→0% **but present alarm 83%→0%**; peak-inside 23→25/30 | **Not adopted** — threshold artifact, peak AUC fell 0.64→0.61; tune peak thr on validation scans |
 | 1.3 | Validation-tuned heatmap-peak threshold (fair test of 1.2, seed 7) | At 10% val absent cap: test absent alarm 11% baseline vs 7% fine-tuned, but confirmed-localized **0/30 both**; peak AUC val 0.59 vs 0.49 (chance) | **Not adopted** — gate passed vacuously; heatmap peak is too weak a scan score single-scan, support/max-window separate better |
+| 1.4 | Composite scan score (logistic on peak/support/max-window/etc, 3 seeds) | Test AUC **0.822** vs heatmap peak 0.670; absent alarm 11.0%±3.0%, confirmed-localized **43.3%±3.3%** vs peak 1.1% | **Gate failed narrowly** (≤10% / ≥50%) — not standalone; candidate input to temporal/multimodal confirmation |
 | 1 prep | Pool/lake trial protocol | Protocol ready, trials not yet run | Next step |
 
 ## Stage 0 results (measured, held-out)
