@@ -29,6 +29,7 @@ Solution-first reliability roadmap (multimodal fusion hypothesis, gates, kill cr
 | 1.2 | Scan-level hard negatives + fine-tune (seed 7 pilot) | Absent alarm 48%→0% **but present alarm 83%→0%**; peak-inside 23→25/30 | **Not adopted** — threshold artifact, peak AUC fell 0.64→0.61; tune peak thr on validation scans |
 | 1.3 | Validation-tuned heatmap-peak threshold (fair test of 1.2, seed 7) | At 10% val absent cap: test absent alarm 11% baseline vs 7% fine-tuned, but confirmed-localized **0/30 both**; peak AUC val 0.59 vs 0.49 (chance) | **Not adopted** — gate passed vacuously; heatmap peak is too weak a scan score single-scan, support/max-window separate better |
 | 1.4 | Composite scan score (logistic on peak/support/max-window/etc, 3 seeds) | Test AUC **0.822** vs heatmap peak 0.670; absent alarm 11.0%±3.0%, confirmed-localized **43.3%±3.3%** vs peak 1.1% | **Gate failed narrowly** (≤10% / ≥50%) — not standalone; candidate input to temporal/multimodal confirmation |
+| 1.5 | Temporal persistence on 1.4 composite (bootstrap sequences, correlation stress rho) | Mean-logit over 7 epochs (~14 s): at rho=0.5 test absent-sequence alarm **8.4%±1.0%**, confirmed-localized **81.9%±6.5%** (single-scan 11.0% / 43.3%); at rho=0.7 false rises to 13.9% | **Gate PASSED at rho=0.5** (≤10% / ≥50%) — adopted as confirmation-layer candidate; bootstrap stills, real rho unmeasured, pool trials must measure it |
 | 1 prep | Pool/lake trial protocol | Protocol ready, trials not yet run | Next step |
 
 ## Stage 0 results (measured, held-out)

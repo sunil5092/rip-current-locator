@@ -1,0 +1,458 @@
+{
+  "stage": "1.5 temporal persistence on Stage 1.4 composite score",
+  "method": "Bootstrap sequences (20k/class/split/seed) from Stage 1.4 checkpoint scan features, 3 seeds; composite logistic refit on validation as in 1.4; policy grid (k-of-n at per-scan val caps 10-40%, mean-logit n=3/5/7) selected on validation sequences at rho=0.5 (max localized s.t. val false <=10%); test once at rho in {0,0.3,0.5,0.7}. Epoch copy probability rho = persistent-scene correlation stress model. Assumed 2 s/epoch: n=7 -> ~14 s, inside the 60 s time-to-pin gate.",
+  "limits": "Lake mannequin clutter not surf/bubbles; bootstrap stills are not real temporal sequences (rho modelled, not measured; no spatial-cluster term possible across stills); present n=30/seed/split so bootstrap understates scene diversity; validation also used in training early-stopping (as 1.4).",
+  "gate": "selected policy test at rho=0.5: mean absent-sequence alarm <=10% AND mean confirmed-localized >=50%",
+  "gate_passed": true,
+  "adopted": true,
+  "selected_policy": {
+    "kind": "meanlogit",
+    "cap": null,
+    "k": null,
+    "n": 7
+  },
+  "single_scan_baseline_cap10": {
+    "42": {
+      "test_false": 0.08,
+      "test_localized": 0.4666666666666667
+    },
+    "7": {
+      "test_false": 0.11,
+      "test_localized": 0.4
+    },
+    "2026": {
+      "test_false": 0.14,
+      "test_localized": 0.43333333333333335
+    }
+  },
+  "validation_grid_rho05": [
+    {
+      "policy": {
+        "kind": "kofn",
+        "cap": 0.1,
+        "k": 2,
+        "n": 3
+      },
+      "val_false_mean": 0.08075,
+      "val_localized_mean": 0.4123333333333333
+    },
+    {
+      "policy": {
+        "kind": "kofn",
+        "cap": 0.1,
+        "k": 3,
+        "n": 5
+      },
+      "val_false_mean": 0.06185000000000001,
+      "val_localized_mean": 0.40363333333333334
+    },
+    {
+      "policy": {
+        "kind": "kofn",
+        "cap": 0.1,
+        "k": 4,
+        "n": 7
+      },
+      "val_false_mean": 0.045783333333333336,
+      "val_localized_mean": 0.39113333333333333
+    },
+    {
+      "policy": {
+        "kind": "kofn",
+        "cap": 0.1,
+        "k": 3,
+        "n": 7
+      },
+      "val_false_mean": 0.09628333333333333,
+      "val_localized_mean": 0.5537833333333334
+    },
+    {
+      "policy": {
+        "kind": "kofn",
+        "cap": 0.1,
+        "k": 2,
+        "n": 5
+      },
+      "val_false_mean": 0.13456666666666667,
+      "val_localized_mean": 0.59235
+    },
+    {
+      "policy": {
+        "kind": "kofn",
+        "cap": 0.2,
+        "k": 2,
+        "n": 3
+      },
+      "val_false_mean": 0.17625000000000002,
+      "val_localized_mean": 0.5993166666666666
+    },
+    {
+      "policy": {
+        "kind": "kofn",
+        "cap": 0.2,
+        "k": 3,
+        "n": 5
+      },
+      "val_false_mean": 0.14735,
+      "val_localized_mean": 0.61305
+    },
+    {
+      "policy": {
+        "kind": "kofn",
+        "cap": 0.2,
+        "k": 4,
+        "n": 7
+      },
+      "val_false_mean": 0.12501666666666666,
+      "val_localized_mean": 0.6244166666666667
+    },
+    {
+      "policy": {
+        "kind": "kofn",
+        "cap": 0.2,
+        "k": 3,
+        "n": 7
+      },
+      "val_false_mean": 0.2252833333333333,
+      "val_localized_mean": 0.7625333333333334
+    },
+    {
+      "policy": {
+        "kind": "kofn",
+        "cap": 0.2,
+        "k": 2,
+        "n": 5
+      },
+      "val_false_mean": 0.27893333333333337,
+      "val_localized_mean": 0.7744833333333333
+    },
+    {
+      "policy": {
+        "kind": "kofn",
+        "cap": 0.3,
+        "k": 2,
+        "n": 3
+      },
+      "val_false_mean": 0.27915,
+      "val_localized_mean": 0.7091666666666666
+    },
+    {
+      "policy": {
+        "kind": "kofn",
+        "cap": 0.3,
+        "k": 3,
+        "n": 5
+      },
+      "val_false_mean": 0.2524166666666667,
+      "val_localized_mean": 0.7332000000000001
+    },
+    {
+      "policy": {
+        "kind": "kofn",
+        "cap": 0.3,
+        "k": 4,
+        "n": 7
+      },
+      "val_false_mean": 0.23045000000000002,
+      "val_localized_mean": 0.753
+    },
+    {
+      "policy": {
+        "kind": "kofn",
+        "cap": 0.3,
+        "k": 3,
+        "n": 7
+      },
+      "val_false_mean": 0.37223333333333336,
+      "val_localized_mean": 0.8593166666666666
+    },
+    {
+      "policy": {
+        "kind": "kofn",
+        "cap": 0.3,
+        "k": 2,
+        "n": 5
+      },
+      "val_false_mean": 0.42445,
+      "val_localized_mean": 0.8602333333333334
+    },
+    {
+      "policy": {
+        "kind": "kofn",
+        "cap": 0.4,
+        "k": 2,
+        "n": 3
+      },
+      "val_false_mean": 0.38745,
+      "val_localized_mean": 0.7568166666666666
+    },
+    {
+      "policy": {
+        "kind": "kofn",
+        "cap": 0.4,
+        "k": 3,
+        "n": 5
+      },
+      "val_false_mean": 0.3719666666666667,
+      "val_localized_mean": 0.7841333333333335
+    },
+    {
+      "policy": {
+        "kind": "kofn",
+        "cap": 0.4,
+        "k": 4,
+        "n": 7
+      },
+      "val_false_mean": 0.3567666666666667,
+      "val_localized_mean": 0.8069833333333333
+    },
+    {
+      "policy": {
+        "kind": "kofn",
+        "cap": 0.4,
+        "k": 3,
+        "n": 7
+      },
+      "val_false_mean": 0.5203166666666666,
+      "val_localized_mean": 0.8956
+    },
+    {
+      "policy": {
+        "kind": "kofn",
+        "cap": 0.4,
+        "k": 2,
+        "n": 5
+      },
+      "val_false_mean": 0.5614666666666667,
+      "val_localized_mean": 0.8937166666666667
+    },
+    {
+      "policy": {
+        "kind": "meanlogit",
+        "cap": null,
+        "k": null,
+        "n": 3
+      },
+      "val_false_mean": 0.09999999999999999,
+      "val_localized_mean": 0.5674833333333333
+    },
+    {
+      "policy": {
+        "kind": "meanlogit",
+        "cap": null,
+        "k": null,
+        "n": 5
+      },
+      "val_false_mean": 0.09838333333333334,
+      "val_localized_mean": 0.69285
+    },
+    {
+      "policy": {
+        "kind": "meanlogit",
+        "cap": null,
+        "k": null,
+        "n": 7
+      },
+      "val_false_mean": 0.09648333333333332,
+      "val_localized_mean": 0.7797333333333333
+    }
+  ],
+  "val_by_rho": {
+    "0.0": {
+      "false_mean": 0.022366666666666663,
+      "false_sd": 0.003687930765799885,
+      "present_alarm_mean": 0.9566333333333333,
+      "localized_mean": 0.9152,
+      "localized_sd": 0.028120632994297987,
+      "per_seed": [
+        {
+          "false": 0.01985,
+          "present_alarm": 0.9718,
+          "localized": 0.9259
+        },
+        {
+          "false": 0.02065,
+          "present_alarm": 0.95045,
+          "localized": 0.8833
+        },
+        {
+          "false": 0.0266,
+          "present_alarm": 0.94765,
+          "localized": 0.9364
+        }
+      ]
+    },
+    "0.3": {
+      "false_mean": 0.05755,
+      "false_sd": 0.0052409445713535304,
+      "present_alarm_mean": 0.9097666666666667,
+      "localized_mean": 0.8327333333333332,
+      "localized_sd": 0.03847549003369983,
+      "per_seed": [
+        {
+          "false": 0.0544,
+          "present_alarm": 0.92375,
+          "localized": 0.8385
+        },
+        {
+          "false": 0.05465,
+          "present_alarm": 0.90055,
+          "localized": 0.7917
+        },
+        {
+          "false": 0.0636,
+          "present_alarm": 0.905,
+          "localized": 0.868
+        }
+      ]
+    },
+    "0.5": {
+      "false_mean": 0.09799999999999999,
+      "false_sd": 0.006937578828380976,
+      "present_alarm_mean": 0.8739500000000001,
+      "localized_mean": 0.7760833333333332,
+      "localized_sd": 0.04207708204395043,
+      "per_seed": [
+        {
+          "false": 0.0929,
+          "present_alarm": 0.88385,
+          "localized": 0.7756
+        },
+        {
+          "false": 0.0952,
+          "present_alarm": 0.86055,
+          "localized": 0.73425
+        },
+        {
+          "false": 0.1059,
+          "present_alarm": 0.87745,
+          "localized": 0.8184
+        }
+      ]
+    },
+    "0.7": {
+      "false_mean": 0.15443333333333334,
+      "false_sd": 0.003396444219081671,
+      "present_alarm_mean": 0.83135,
+      "localized_mean": 0.7185666666666667,
+      "localized_sd": 0.047215922455601106,
+      "per_seed": [
+        {
+          "false": 0.15265,
+          "present_alarm": 0.837,
+          "localized": 0.714
+        },
+        {
+          "false": 0.1523,
+          "present_alarm": 0.8078,
+          "localized": 0.6738
+        },
+        {
+          "false": 0.15835,
+          "present_alarm": 0.84925,
+          "localized": 0.7679
+        }
+      ]
+    }
+  },
+  "test_by_rho": {
+    "0.0": {
+      "false_mean": 0.016066666666666663,
+      "false_sd": 0.003709559722303084,
+      "present_alarm_mean": 0.9186666666666666,
+      "localized_mean": 0.9128000000000002,
+      "localized_sd": 0.0785264445903417,
+      "per_seed": [
+        {
+          "false": 0.02035,
+          "present_alarm": 0.93975,
+          "localized": 0.934
+        },
+        {
+          "false": 0.01395,
+          "present_alarm": 0.8347,
+          "localized": 0.82585
+        },
+        {
+          "false": 0.0139,
+          "present_alarm": 0.98155,
+          "localized": 0.97855
+        }
+      ]
+    },
+    "0.3": {
+      "false_mean": 0.0492,
+      "false_sd": 0.005246665607793201,
+      "present_alarm_mean": 0.87935,
+      "localized_mean": 0.8570166666666666,
+      "localized_sd": 0.07657751519430056,
+      "per_seed": [
+        {
+          "false": 0.0547,
+          "present_alarm": 0.89495,
+          "localized": 0.87515
+        },
+        {
+          "false": 0.04865,
+          "present_alarm": 0.7966,
+          "localized": 0.773
+        },
+        {
+          "false": 0.04425,
+          "present_alarm": 0.9465,
+          "localized": 0.9229
+        }
+      ]
+    },
+    "0.5": {
+      "false_mean": 0.08426666666666666,
+      "false_sd": 0.010235273974512514,
+      "present_alarm_mean": 0.8565666666666667,
+      "localized_mean": 0.8185666666666668,
+      "localized_sd": 0.06509858549410528,
+      "per_seed": [
+        {
+          "false": 0.0933,
+          "present_alarm": 0.8662,
+          "localized": 0.83525
+        },
+        {
+          "false": 0.08635,
+          "present_alarm": 0.7819,
+          "localized": 0.74675
+        },
+        {
+          "false": 0.07315,
+          "present_alarm": 0.9216,
+          "localized": 0.8737
+        }
+      ]
+    },
+    "0.7": {
+      "false_mean": 0.13901666666666665,
+      "false_sd": 0.023660321919478047,
+      "present_alarm_mean": 0.83055,
+      "localized_mean": 0.77775,
+      "localized_sd": 0.040378923957926374,
+      "per_seed": [
+        {
+          "false": 0.16005,
+          "present_alarm": 0.832,
+          "localized": 0.79445
+        },
+        {
+          "false": 0.1436,
+          "present_alarm": 0.77595,
+          "localized": 0.7317
+        },
+        {
+          "false": 0.1134,
+          "present_alarm": 0.8837,
+          "localized": 0.8071
+        }
+      ]
+    }
+  },
+  "verdict": "Gate PASSED at rho=0.5: selected policy {'kind': 'meanlogit', 'cap': None, 'k': None, 'n': 7} test absent-sequence alarm 8.4%\u00b11.0% (goal <=10%), confirmed-localized 81.9%\u00b16.5% (goal >=50%). Temporal persistence adopted as confirmation layer candidate; still lake bootstrap, real rho unmeasured -- Stage 1 pool trials must measure it.",
+  "runtime_s": 1.2
+}
