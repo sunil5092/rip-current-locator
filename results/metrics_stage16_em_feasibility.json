@@ -1,0 +1,154 @@
+{
+  "stage": "1.6 electromagnetic confirmation feasibility (physics calculation)",
+  "method": "Order-of-magnitude physics: skin depth / two-way attenuation / wavelength in seawater, quasi-static dipole perturbation |K|(a/r)^3 for a 0.07 m^3 body sphere, conductivity-contrast coefficient K vs air void and rock. No hardware, no water trial.",
+  "assumptions": {
+    "sigma_seawater_S_per_m": 4.0,
+    "sigma_pool_S_per_m_assumed": 0.1,
+    "sigma_freshwater_S_per_m": 0.01,
+    "sigma_body_effective_S_per_m_assumed": 0.4,
+    "body_volume_m3": 0.07,
+    "body_equivalent_radius_m": 0.256
+  },
+  "limits": "Physics estimate, not a measurement. Sphere model, uniform-field dipole approximation, good-conductor skin depth; elongation, electrode geometry and lock-in detection change factors of order unity, not the (a/r)^3 scaling or the K-value overlap. Freshwater/pool numbers do not transfer to surf.",
+  "propagation_seawater": [
+    {
+      "f_hz": 100,
+      "skin_depth_seawater_m": 25.1646,
+      "wavelength_seawater_m": 158.114,
+      "resolution_lambda_over_2_m": 79.057,
+      "two_way_attenuation_db_at_3m": -2.1,
+      "two_way_attenuation_db_at_10m": -6.9,
+      "skin_depth_freshwater_m": 503.292
+    },
+    {
+      "f_hz": 1000,
+      "skin_depth_seawater_m": 7.9577,
+      "wavelength_seawater_m": 50.0,
+      "resolution_lambda_over_2_m": 25.0,
+      "two_way_attenuation_db_at_3m": -6.5,
+      "two_way_attenuation_db_at_10m": -21.8,
+      "skin_depth_freshwater_m": 159.155
+    },
+    {
+      "f_hz": 10000,
+      "skin_depth_seawater_m": 2.5165,
+      "wavelength_seawater_m": 15.811,
+      "resolution_lambda_over_2_m": 7.906,
+      "two_way_attenuation_db_at_3m": -20.7,
+      "two_way_attenuation_db_at_10m": -69.0,
+      "skin_depth_freshwater_m": 50.329
+    },
+    {
+      "f_hz": 100000,
+      "skin_depth_seawater_m": 0.7958,
+      "wavelength_seawater_m": 5.0,
+      "resolution_lambda_over_2_m": 2.5,
+      "two_way_attenuation_db_at_3m": -65.5,
+      "two_way_attenuation_db_at_10m": -218.3,
+      "skin_depth_freshwater_m": 15.915
+    },
+    {
+      "f_hz": 400000,
+      "skin_depth_seawater_m": 0.3979,
+      "wavelength_seawater_m": 2.5,
+      "resolution_lambda_over_2_m": 1.25,
+      "two_way_attenuation_db_at_3m": -131.0,
+      "two_way_attenuation_db_at_10m": -436.6,
+      "skin_depth_freshwater_m": 7.958
+    },
+    {
+      "f_hz": 1000000,
+      "skin_depth_seawater_m": 0.2516,
+      "wavelength_seawater_m": 1.581,
+      "resolution_lambda_over_2_m": 0.791,
+      "two_way_attenuation_db_at_3m": -207.1,
+      "two_way_attenuation_db_at_10m": -690.3,
+      "skin_depth_freshwater_m": 5.033
+    },
+    {
+      "f_hz": 10000000,
+      "skin_depth_seawater_m": 0.0796,
+      "wavelength_seawater_m": 0.5,
+      "resolution_lambda_over_2_m": 0.25,
+      "two_way_attenuation_db_at_3m": -654.9,
+      "two_way_attenuation_db_at_10m": -2183.0,
+      "skin_depth_freshwater_m": 1.592
+    }
+  ],
+  "signal_perturbation": [
+    {
+      "range_m": 1,
+      "perturbation_pct_seawater": 0.7162,
+      "perturbation_pct_pool": 0.83556,
+      "perturbation_pct_freshwater": 1.55176
+    },
+    {
+      "range_m": 1.5,
+      "perturbation_pct_seawater": 0.21221,
+      "perturbation_pct_pool": 0.24757,
+      "perturbation_pct_freshwater": 0.45978
+    },
+    {
+      "range_m": 2,
+      "perturbation_pct_seawater": 0.08952,
+      "perturbation_pct_pool": 0.10445,
+      "perturbation_pct_freshwater": 0.19397
+    },
+    {
+      "range_m": 2.1,
+      "perturbation_pct_seawater": 0.07733,
+      "perturbation_pct_pool": 0.09022,
+      "perturbation_pct_freshwater": 0.16756
+    },
+    {
+      "range_m": 3,
+      "perturbation_pct_seawater": 0.02653,
+      "perturbation_pct_pool": 0.03095,
+      "perturbation_pct_freshwater": 0.05747
+    },
+    {
+      "range_m": 5,
+      "perturbation_pct_seawater": 0.00573,
+      "perturbation_pct_pool": 0.00668,
+      "perturbation_pct_freshwater": 0.01241
+    },
+    {
+      "range_m": 10,
+      "perturbation_pct_seawater": 0.00072,
+      "perturbation_pct_pool": 0.00084,
+      "perturbation_pct_freshwater": 0.00155
+    }
+  ],
+  "range_at_0p1pct_perturbation_seawater_m": 1.93,
+  "range_at_0p01pct_perturbation_seawater_m": 4.15,
+  "contrast": {
+    "K_body_in_seawater": -0.429,
+    "K_body_in_pool": 0.5,
+    "K_body_in_freshwater": 0.929,
+    "K_air_void_any_medium": -0.5,
+    "K_rock_sigma0p01_in_seawater": -0.498,
+    "body_vs_air_gap_seawater": 0.071,
+    "sensitivity_sigma_body_0p2_to_0p8_K_seawater": [
+      -0.463,
+      -0.364
+    ]
+  },
+  "gate": {
+    "G1_propagation_and_resolution_at_10m": false,
+    "G1_detail": "40 dB two-way at 10 m needs delta >= 4.34 m (f <= 3357 Hz); 3 m resolution needs delta <= 0.95 m (f >= 69444 Hz). No frequency satisfies both in seawater.",
+    "G2_signal_at_3m_above_0p1pct": false,
+    "G2_detail": "Perturbation at 3 m in seawater = 0.0265%; 0.1% level reached only inside 1.93 m, 0.01% inside 4.15 m.",
+    "G3_distinct_from_air_void_gap_above_0p2": false,
+    "G3_detail": "K_body(sea) = -0.429 vs K_air = -0.5, K_rock = -0.498: in seawater a body, a bubble cloud and a rock are all simply 'much less conductive than the medium' \u2014 EM cannot separate them.",
+    "passed": false
+  },
+  "adopted_as_remote_confirmation": false,
+  "verdict": "NOT adopted as a remote (3-10 m) confirmation layer in seawater: all three gate checks fail. EM remains plausible only as a close-range (<~2 m), fixed-geometry near-field gate \u2014 the family the 1974 Army swimmer detector (400 kHz, 4.3 m dipoles, detection to 2.1 m above a fixed array) and the 2025 grounded-cable spheroid work belong to \u2014 e.g. a pool/pier sensor fence, not a portable pod confirming a sonar candidate in surf. In freshwater the contrast flips sign and grows (K ~ +0.93), so pool results would flatter EM and must not be read as surf evidence.",
+  "prior_art": [
+    "US Army Land Warfare Laboratory, Feasibility Study for an Underwater Detection System, Apr 1974 (AD0778157): 400 kHz EM swimmer detector, three 14 ft dipoles over ~140 sq ft, swimmers detected to 7 ft above the array, salt-water pool sigma ~3 S/m and brackish water.",
+    "EPJ Web of Conferences 318, 03005 (2025): grounded-cable electrode antennas detecting conductive/non-conductive spheroids (diver-in-wetsuit model) in shallow seawater.",
+    "Seawater sigma 3-5 S/m; skin depth at 1 MHz ~0.27 m (sigma=3.5 S/m), Scientific Reports 2023, doi:10.1038/s41598-023-45663-6.",
+    "Muscle conductivity ~0.36 S/m transverse at 100 kHz rising to ~0.50 S/m at 1 MHz (Gabriel-model table, PMC4850985); fat ~0.02-0.2 S/m (Kangasmaa et al., Bioelectromagnetics 2025)."
+  ],
+  "next": "Pressure/hydrophone confirmation feasibility next, or return to detector improvement (full-frame). EM only re-enters as a fixed-geometry close-range gate if a guarded-beach fence use-case is chosen."
+}
