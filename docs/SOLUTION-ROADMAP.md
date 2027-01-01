@@ -46,6 +46,14 @@ Thresholds tune on validation only; test is evaluated once.
 
 ## Multimodal fusion hypothesis (unproven)
 
+> **Update Jan 1, 2027:** both proposed confirmation legs have now failed
+> predeclared physics gates — EM (Stage 1.6) and pressure/hydrophone
+> (Stage 1.7) are ruled out as remote confirmation in surf. Items 2–3
+> below are retained as the original hypothesis record; confirmation
+> must come from the sonar channel itself (temporal persistence,
+> viewpoint change, better detector). A hydrophone may still serve as
+> a surf-noise gating/environment sensor (untested hypothesis).
+
 Different sensors fail for different reasons; fuse them so one sensor's
 blind spot is another's strength:
 
@@ -115,6 +123,7 @@ measured separately so the combined rate is computed, not hoped.
 - False-peak coincidence q and correlation rho across real viewpoints.
 - Sonar frequency/waveform vs bubble attenuation (incl. nonlinear
   bubble-suppression ideas such as twin inverted pulse sonar).
-- EM body-shadow signal-to-noise vs range, salinity, clothing.
-- Pressure-array wave common-mode rejection in breaking surf.
+- ~~EM body-shadow signal-to-noise~~ — answered negatively, Stage 1.6.
+- ~~Pressure-array wave common-mode rejection~~ — answered negatively, Stage 1.7 (-78 dB at 3 m).
+- Does surf-noise gating (hydrophone-timed sonar epochs) cut clutter correlation rho?
 - Deployment time by drone/jet-ski/lifeguard vs the 60 s gate.
